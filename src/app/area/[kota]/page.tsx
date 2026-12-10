@@ -115,40 +115,18 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
               <Phone size={20} /> Chat Admin {areaName}
             </a>
           </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold mb-2">
-                <MapPin className="w-5 h-5" />
-                <span>Cakupan Sekitar {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.subAreas}</p>
-            </div>
-            <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-blue-800 font-bold mb-2">
-                <Truck className="w-5 h-5" />
-                <span>Estimasi Pengantaran ({area.zone})</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.dispatchEstimate}. {area.localTip}</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-slate-800 font-bold mb-2">
-                <Home className="w-5 h-5 text-emerald-700" />
-                <span>Kebutuhan Dominan di {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.housingProfile} <strong>Paling banyak dicari:</strong> {area.topDemand}</p>
-            </div>
-          </div>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-8">
-        <Breadcrumbs 
-          crumbs={[
-            { name: 'Beranda', path: '/' },
-            { name: 'Area', path: '#' },
-            { name: areaName, path: `/area/${kota}` }
-          ]} 
-        />
+      <div className="bg-white pt-8">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <Breadcrumbs 
+            crumbs={[
+              { name: 'Beranda', path: '/' },
+              { name: areaName, path: `/area/${kota}` }
+            ]} 
+          />
+        </div>
       </div>
 
       {/* --- BAGIAN 1: MASALAH (PAIN POINTS) --- */}
@@ -230,7 +208,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
       <section className="py-16 bg-slate-50 border-t border-slate-200">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-12">
-            <span className="text-emerald-600 font-bold tracking-wider uppercase text-sm">Solusi Kami</span>
+            <span className="text-emerald-800 font-bold tracking-wider uppercase text-sm">Solusi Kami</span>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">
               Jasa Mandiri Hadir Sebagai Jawaban
             </h2>
@@ -273,8 +251,10 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-{/* --- KEUNTUNGAN (WHY US) --- */}
+      {/* --- KEUNTUNGAN (WHY US) --- */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <h2 className="text-3xl font-bold text-center text-slate-900 mb-10">Mengapa Memilih Jasa Mandiri?</h2>
@@ -284,7 +264,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                    <ShieldCheck />
                 </div>
                 <div>
-                   <h4 className="text-lg font-bold text-slate-800">Legalitas PT Resmi</h4>
+                   <h3 className="text-lg font-bold text-slate-800">Legalitas PT Resmi</h3>
                    <p className="text-slate-600 text-sm">Kami bukan penyalur perorangan. Operasional kami diawasi oleh Disnaker dan berbadan hukum PT, memberikan keamanan hukum bagi Anda.</p>
                 </div>
              </div>
@@ -293,7 +273,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                    <UserCheck />
                 </div>
                 <div>
-                   <h4 className="text-lg font-bold text-slate-800">Seleksi Berlapis</h4>
+                   <h3 className="text-lg font-bold text-slate-800">Seleksi Berlapis</h3>
                    <p className="text-slate-600 text-sm">Pekerja melalui tes wawancara, background check, dan pelatihan dasar sebelum statusnya menjadi &quot;Ready&quot; di website.</p>
                 </div>
              </div>
@@ -302,7 +282,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                    <Clock />
                 </div>
                 <div>
-                   <h4 className="text-lg font-bold text-slate-800">Proses Cepat (1 Hari)</h4>
+                   <h3 className="text-lg font-bold text-slate-800">Proses Cepat (1 Hari)</h3>
                    <p className="text-slate-600 text-sm">Pilih pagi, wawancara siang, sore pekerja bisa langsung diantar ke {areaName} (jika stok ready).</p>
                 </div>
              </div>
@@ -311,36 +291,11 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                    <Banknote />
                 </div>
                 <div>
-                   <h4 className="text-lg font-bold text-slate-800">Biaya Admin Kompetitif</h4>
+                   <h3 className="text-lg font-bold text-slate-800">Biaya Admin Kompetitif</h3>
                    <p className="text-slate-600 text-sm">Biaya administrasi yang jelas tanpa hidden fee, dengan garansi penggantian pekerja yang sesuai kesepakatan dan tertulis di kontrak.</p>
                 </div>
              </div>
           </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold mb-2">
-                <MapPin className="w-5 h-5" />
-                <span>Cakupan Sekitar {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.subAreas}</p>
-            </div>
-            <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-blue-800 font-bold mb-2">
-                <Truck className="w-5 h-5" />
-                <span>Estimasi Pengantaran ({area.zone})</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.dispatchEstimate}. {area.localTip}</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-slate-800 font-bold mb-2">
-                <Home className="w-5 h-5 text-emerald-700" />
-                <span>Kebutuhan Dominan di {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.housingProfile} <strong>Paling banyak dicari:</strong> {area.topDemand}</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
           {/* List Layanan Spesifik Kota */}
           <div className="mt-16 bg-white rounded-2xl p-8 md:p-12 shadow-lg border border-slate-100">
@@ -378,30 +333,6 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                 </div>
             </div>
           </div>
-
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold mb-2">
-                <MapPin className="w-5 h-5" />
-                <span>Cakupan Sekitar {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.subAreas}</p>
-            </div>
-            <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-blue-800 font-bold mb-2">
-                <Truck className="w-5 h-5" />
-                <span>Estimasi Pengantaran ({area.zone})</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.dispatchEstimate}. {area.localTip}</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-slate-800 font-bold mb-2">
-                <Home className="w-5 h-5 text-emerald-700" />
-                <span>Kebutuhan Dominan di {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.housingProfile} <strong>Paling banyak dicari:</strong> {area.topDemand}</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -423,7 +354,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
             <div className="bg-white rounded-xl shadow-sm border hover:shadow-md transition overflow-hidden">
                <div className="bg-blue-50 p-4 border-b border-blue-100">
                   <h3 className="text-xl font-bold text-blue-800">Baby Sitter</h3>
-                  <p className="text-xs text-blue-600">Newborn & Balita</p>
+                  <p className="text-xs text-blue-800">Newborn & Balita</p>
                </div>
                <div className="p-6">
                   <p className="text-3xl font-bold text-slate-800 mb-1">3,0 - 5 Jt<span className="text-sm font-normal text-slate-500">/bln</span></p>
@@ -439,7 +370,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
             <div className="bg-white rounded-xl shadow-sm border hover:shadow-md transition overflow-hidden">
                <div className="bg-emerald-50 p-4 border-b border-emerald-100">
                   <h3 className="text-xl font-bold text-emerald-800">ART / PRT</h3>
-                  <p className="text-xs text-emerald-600">Rumah Tangga Umum</p>
+                  <p className="text-xs text-emerald-800">Rumah Tangga Umum</p>
                </div>
                <div className="p-6">
                   <p className="text-3xl font-bold text-slate-800 mb-1">2,5 - 3,5 Jt<span className="text-sm font-normal text-slate-500">/bln</span></p>
@@ -454,8 +385,8 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
             {/* Card 3: Perawat Lansia */}
             <div className="bg-white rounded-xl shadow-sm border hover:shadow-md transition overflow-hidden">
                <div className="bg-yellow-50 p-4 border-b border-yellow-100">
-                  <h3 className="text-xl font-bold text-yellow-800">Perawat Lansia</h3>
-                  <p className="text-xs text-yellow-600">Medis & Non-Medis</p>
+                  <h3 className="text-xl font-bold text-yellow-900">Perawat Lansia</h3>
+                  <p className="text-xs text-yellow-900">Medis & Non-Medis</p>
                </div>
                <div className="p-6">
                   <p className="text-3xl font-bold text-slate-800 mb-1">3,5 - 5,5 Jt<span className="text-sm font-normal text-slate-500">/bln</span></p>
@@ -467,30 +398,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                </div>
             </div>
           </div>
-          <p className="text-center text-xs text-slate-500 mt-6">*Gaji dapat bervariasi tergantung pengalaman pekerja dan beban kerja.</p>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold mb-2">
-                <MapPin className="w-5 h-5" />
-                <span>Cakupan Sekitar {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.subAreas}</p>
-            </div>
-            <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-blue-800 font-bold mb-2">
-                <Truck className="w-5 h-5" />
-                <span>Estimasi Pengantaran ({area.zone})</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.dispatchEstimate}. {area.localTip}</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-slate-800 font-bold mb-2">
-                <Home className="w-5 h-5 text-emerald-700" />
-                <span>Kebutuhan Dominan di {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.housingProfile} <strong>Paling banyak dicari:</strong> {area.topDemand}</p>
-            </div>
-          </div>
+          <p className="text-center text-xs text-slate-700 mt-6">*Gaji dapat bervariasi tergantung pengalaman pekerja dan beban kerja.</p>
         </div>
       </section>
 
@@ -511,29 +419,6 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
                 </Link>
               ));
             })()}
-          </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold mb-2">
-                <MapPin className="w-5 h-5" />
-                <span>Cakupan Sekitar {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.subAreas}</p>
-            </div>
-            <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-blue-800 font-bold mb-2">
-                <Truck className="w-5 h-5" />
-                <span>Estimasi Pengantaran ({area.zone})</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.dispatchEstimate}. {area.localTip}</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-slate-800 font-bold mb-2">
-                <Home className="w-5 h-5 text-emerald-700" />
-                <span>Kebutuhan Dominan di {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.housingProfile} <strong>Paling banyak dicari:</strong> {area.topDemand}</p>
-            </div>
           </div>
         </div>
       </section>
@@ -558,29 +443,6 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
             >
             Konsultasi Gratis
             </a>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-emerald-800 font-bold mb-2">
-                <MapPin className="w-5 h-5" />
-                <span>Cakupan Sekitar {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.subAreas}</p>
-            </div>
-            <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-blue-800 font-bold mb-2">
-                <Truck className="w-5 h-5" />
-                <span>Estimasi Pengantaran ({area.zone})</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.dispatchEstimate}. {area.localTip}</p>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-slate-800 font-bold mb-2">
-                <Home className="w-5 h-5 text-emerald-700" />
-                <span>Kebutuhan Dominan di {areaName}</span>
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">{area.housingProfile} <strong>Paling banyak dicari:</strong> {area.topDemand}</p>
-            </div>
-          </div>
         </div>
       </section>
     </div>

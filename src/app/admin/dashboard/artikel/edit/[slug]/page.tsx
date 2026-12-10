@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import TagSelector from "@/components/artikel/TagSelector";
+import { compressImageToWebp } from "@/utils/compressImage";
 
 const LexicalEditor = dynamic(() => import("@/components/artikel/LexicalEditor"), {
   ssr: false,
@@ -82,22 +83,30 @@ export default function EditArtikelPage() {
     e.target.style.height = `${e.target.scrollHeight}px`;
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 3 * 1024 * 1024) {
         toast.error("Ukuran foto maksimal adalah 3MB.");
         e.target.value = "";
+        compressedFileRef.current = null;
         return;
       }
-      setCoverPreview(URL.createObjectURL(file));
+      const optimized = await compressImageToWebp(file, 1200, 0.82);
+      compressedFileRef.current = optimized;
+      setCoverPreview(URL.createObjectURL(optimized));
     }
   };
+
+  const compressedFileRef = useRef<File | null>(null);
 
   const handleFormSubmit = (formData: FormData) => {
     if (!editorContentRef.current || editorContentRef.current.length < 50) {
       toast.error("Konten artikel tidak boleh kosong.");
       return;
+    }
+    if (compressedFileRef.current) {
+      formData.set("gambar_utama", compressedFileRef.current);
     }
     formData.set("konten", editorContentRef.current);
     formAction(formData);

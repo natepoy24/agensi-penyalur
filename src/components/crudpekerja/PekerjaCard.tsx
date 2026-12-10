@@ -45,7 +45,7 @@ const formatRupiah = (angka: number | null | undefined) => {
   return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 };
 
-export default function PekerjaCard({ pekerja }: { pekerja: PekerjaProps }) {
+export default function PekerjaCard({ pekerja, priority = false }: { pekerja: PekerjaProps; priority?: boolean }) {
   const router = useRouter();
 
   // 🔥 GUARD CLAUSE (PERBAIKAN UTAMA)
@@ -94,7 +94,8 @@ export default function PekerjaCard({ pekerja }: { pekerja: PekerjaProps }) {
           alt={`Foto ${pekerja.nama}`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          priority={priority}
           style={{ objectFit: "cover" }}
           className={`transition-transform duration-700 group-hover:scale-105 ${pekerja.status === "Akan Tersedia" ? "grayscale opacity-80" : ""}`}
         />
@@ -137,7 +138,7 @@ export default function PekerjaCard({ pekerja }: { pekerja: PekerjaProps }) {
       <div className="p-6 md:p-8 flex flex-col flex-grow">
         <div className="text-center mb-6">
           <h3 className="text-2xl font-black text-slate-800 mb-1">{pekerja.nama}</h3>
-          <p className="text-emerald-600 font-bold text-sm tracking-wide uppercase">{pekerja.kategori}</p>
+          <p className="text-emerald-800 font-bold text-sm tracking-wide uppercase">{pekerja.kategori}</p>
         </div>
 
         <div className="space-y-3 text-slate-600 text-sm flex-grow font-medium">

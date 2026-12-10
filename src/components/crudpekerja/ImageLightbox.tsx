@@ -18,13 +18,23 @@ export default function ImageLightbox({ src, alt }: ImageLightboxProps) {
     <>
       {/* Gambar kecil yang bisa diklik */}
       <div 
+        role="button"
+        tabIndex={0}
+        aria-label={`Perbesar ${alt}`}
         className="relative w-full aspect-square rounded-lg overflow-hidden shadow-lg cursor-pointer"
         onClick={() => setIsOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsOpen(true);
+          }
+        }}
       >
         <Image
           src={src}
           alt={alt}
           fill
+          sizes="(min-width: 768px) 33vw, 100vw"
           style={{ objectFit: 'cover' }}
           priority
         />

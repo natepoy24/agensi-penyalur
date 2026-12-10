@@ -116,21 +116,20 @@ export default function BabySitterPage() {
               Yayasan Penyalur Baby Sitter Aman & Bergaransi
             </h1>
             <p className="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed font-light">
-              Bapak/Ibu pasti sepakat bahwa menitipkan buah hati bukanlah perkara sepele. Sebagai orang tua, wajar jika rasa was-was itu selalu ada. Itulah mengapa <Link href="/tentang" className="text-emerald-600 hover:text-emerald-800 font-semibold transition-colors">Jasa Mandiri</Link> hadir bukan sekadar &quot;mencarikan orang&quot;, tapi menyiapkan <strong className="font-semibold text-slate-800">suster anak yang rekam jejak identitasnya sudah kami kunci</strong>.
+              Bapak/Ibu pasti sepakat bahwa menitipkan buah hati bukanlah perkara sepele. Sebagai orang tua, wajar jika rasa was-was itu selalu ada. Itulah mengapa <Link href="/tentang" className="text-emerald-800 hover:text-emerald-950 font-semibold transition-colors">Jasa Mandiri</Link> hadir bukan sekadar &quot;mencarikan orang&quot;, tapi menyiapkan <strong className="font-semibold text-slate-800">suster anak yang rekam jejak identitasnya sudah kami kunci</strong>.
             </p>
           </section>
 
           {/* Hero Banner Image */}
-          <section className="relative w-full h-[350px] md:h-[500px] mb-24 rounded-[2.5rem] overflow-hidden shadow-2xl group">
+          <section className="relative w-full max-w-4xl mx-auto aspect-[3/2] mb-24 rounded-[2.5rem] overflow-hidden shadow-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 group">
             <Image
               src="/Image/baby-sitter.svg"
               alt="Pengasuh bayi dan suster balita resmi sedang mendampingi anak bermain"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
+              width={900}
+              height={600}
+              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
               priority
             />
-            {/* Overlay Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/20 to-transparent"></div>
           </section>
 
           {/* Grid Ketenangan Pikiran (E-E-A-T Injection) */}
@@ -169,7 +168,7 @@ export default function BabySitterPage() {
           {/* Komparasi Calo vs Yayasan (Mendongkrak Organic Dwell Time) */}
           <section className="max-w-5xl mx-auto mb-24">
             <div className="text-center mb-12">
-              <h3 className="text-3xl md:text-4xl font-bold text-slate-800">Mengapa Lewat Yayasan Resmi Lebih Murah?</h3>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-800">Mengapa Lewat Yayasan Resmi Lebih Murah?</h2>
               <p className="text-slate-600 mt-4 text-lg font-light">Perbandingan riil merekrut jalur mandiri versus lewat agen penyalur resmi.</p>
             </div>
             <div className="overflow-x-auto rounded-3xl border border-slate-100 shadow-lg">
@@ -216,7 +215,7 @@ export default function BabySitterPage() {
             <div className="grid md:grid-cols-2 gap-8 relative z-10">
               {subKategoriBS.map((item, index) => (
                 <div key={index} className="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                  <h4 className="text-xl font-bold text-emerald-700 mb-3">{item.title}</h4>
+                  <h3 className="text-xl font-bold text-emerald-800 mb-3">{item.title}</h3>
                   <p className="text-slate-600 leading-relaxed font-light">{item.description}</p>
                 </div>
               ))}
@@ -240,7 +239,7 @@ export default function BabySitterPage() {
           <section className="text-center bg-slate-900 rounded-[2.5rem] p-10 md:p-16 max-w-5xl mx-auto text-white shadow-2xl relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/40 to-transparent"></div>
             <div className="relative z-10">
-              <h3 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Jangan Taruhan Untuk Urusan Anak</h3>
+              <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Jangan Taruhan Untuk Urusan Anak</h2>
               <p className="text-slate-300 mb-10 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
                 Amankan waktu istirahat Anda sekarang. Biarkan kami yang pusing menyeleksi kandidat susternya, Bapak/Ibu tinggal wawancara santai.
               </p>

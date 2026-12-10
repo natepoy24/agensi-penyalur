@@ -51,7 +51,9 @@ export default async function PekerjaPage(
   const supabase = createPublicClient();
   let daftarPekerja: PekerjaProps[] = [];
 
-  let query = supabase.from('pekerja').select('*', { count: 'exact' });
+  let query = supabase
+    .from('pekerja')
+    .select('id, nama, slug, kategori, status, fotoUrl, pengalaman, lokasi, gaji, suku', { count: 'exact' });
 
   // Gunakan variabel yang sudah diekstrak
   if (kategori) {
@@ -116,10 +118,12 @@ export default async function PekerjaPage(
              <FilterControls />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <section aria-labelledby="daftar-pekerja-heading">
+            <h2 id="daftar-pekerja-heading" className="sr-only">Daftar Kandidat Pekerja</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {daftarPekerja.length > 0 ? (
-              daftarPekerja.map((pekerja) => (
-                <PekerjaCard key={pekerja.id} pekerja={pekerja} />
+              daftarPekerja.map((pekerja, index) => (
+                <PekerjaCard key={pekerja.id} pekerja={pekerja} priority={index === 0} />
               ))
             ) : (
               <div className="col-span-full py-20 text-center">
@@ -127,13 +131,14 @@ export default async function PekerjaPage(
                   <svg className="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <h3 className="text-xl font-bold text-slate-800 mb-2">Pekerja Tidak Ditemukan</h3>
-                <p className="text-slate-500">
+                <p className="text-slate-600">
                   Tidak ada pekerja yang cocok dengan kriteria filter Anda saat ini.<br/>
                   Silakan ubah filter untuk menemukan pekerja lain.
                 </p>
               </div>
             )}
-          </div>
+            </div>
+          </section>
 
           {totalPages > 1 && (
             <div className="mt-16">

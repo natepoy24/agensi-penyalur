@@ -117,20 +117,20 @@ export default function PerawatLansiaPage() {
             </h1>
             <p className="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed font-light">
               Layanan <strong className="font-semibold text-slate-800">perawat lansia berpengalaman</strong> dari{" "}
-              <Link href="/tentang" className="text-purple-600 hover:text-purple-800 font-semibold transition-colors">Jasa Mandiri</Link>, 
+              <Link href="/tentang" className="text-purple-800 hover:text-purple-950 font-semibold transition-colors">Jasa Mandiri</Link>, 
               siap membantu keluarga Anda dalam memberikan perhatian, waktu, dan perawatan terbaik untuk orang tua tercinta di rumah.
             </p>
           </section>
 
-          <section className="relative w-full h-[350px] md:h-[500px] mb-24 rounded-[2.5rem] overflow-hidden shadow-2xl group">
+          <section className="relative w-full max-w-4xl mx-auto aspect-[3/2] mb-24 rounded-[2.5rem] overflow-hidden shadow-2xl bg-gradient-to-br from-purple-50 to-white border border-purple-100 group">
             <Image
               src="/Image/perawat-lansia.svg" 
               alt="Perawat lansia profesional dari Jasa Mandiri Agency dengan sabar mendampingi klien"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
+              width={900}
+              height={600}
+              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/20 to-transparent"></div>
           </section>
 
           <section className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-24">
@@ -177,7 +177,7 @@ export default function PerawatLansiaPage() {
             <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8 relative z-10">
               {subKategoriPL.map((item, index) => (
                 <div key={index} className="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                  <h4 className="text-xl font-bold text-purple-700 mb-3">{item.title}</h4>
+                  <h3 className="text-xl font-bold text-purple-800 mb-3">{item.title}</h3>
                   <p className="text-slate-600 leading-relaxed font-light">{item.description}</p>
                 </div>
               ))}
@@ -199,7 +199,7 @@ export default function PerawatLansiaPage() {
            <section className="text-center bg-slate-900 rounded-[2.5rem] p-10 md:p-16 max-w-5xl mx-auto text-white shadow-2xl relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-purple-950/40 to-transparent"></div>
             <div className="relative z-10">
-              <h3 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Kesehatan Mereka Sangat Berharga</h3>
+              <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Kesehatan Mereka Sangat Berharga</h2>
               <p className="text-slate-300 mb-10 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
                 Segera konsultasikan kondisi kesehatan dan kebutuhan pendampingan untuk orang tua Anda kepada tim ahli kami. Kami siap mencarikan kandidat perawat yang paling tepat.
               </p>
@@ -215,16 +215,16 @@ export default function PerawatLansiaPage() {
           </section>
 
           <section className="text-center pt-8 border-t border-slate-200">
-            <h3 className="text-2xl font-bold text-slate-800 mb-4">
+            <h2 className="text-2xl font-bold text-slate-800 mb-4">
               Butuh Bantuan Lainnya?
-            </h3>
+            </h2>
             <p className="text-slate-600 mb-6 max-w-2xl mx-auto text-lg">
               Lihat juga layanan{" "}
-              <Link href="/layanan/art" className="text-blue-600 font-semibold hover:underline">
+              <Link href="/layanan/art" className="text-blue-800 font-semibold hover:underline">
                 Asisten Rumah Tangga (ART)
               </Link>{" "}
               dan{" "}
-              <Link href="/layanan/baby-sitter" className="text-emerald-600 font-semibold hover:underline">
+              <Link href="/layanan/baby-sitter" className="text-emerald-800 font-semibold hover:underline">
                 Baby Sitter Profesional
               </Link>{" "}
               untuk kebutuhan keluarga Anda.

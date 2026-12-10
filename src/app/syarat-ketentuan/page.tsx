@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
-import { ShieldCheck, CreditCard, RefreshCw } from 'lucide-react';
+import { ShieldCheck, CreditCard, RefreshCw, FileCheck2 } from 'lucide-react';
 import { buildPageMetadata } from '@/app/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -22,7 +22,7 @@ export default function SyaratKetentuanPage() {
 
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 md:p-12">
           <h1 className="text-3xl font-bold text-slate-900 mb-2">Syarat & Ketentuan Layanan</h1>
-          <p className="text-slate-500 mb-10">Terakhir diperbarui: November 2025</p>
+          <p className="text-slate-600 mb-10">Terakhir diperbarui: 2026</p>
 
           {/* 1. Kebijakan Garansi (Refund/Replacement Policy) */}
           <section className="mb-12">
@@ -49,7 +49,7 @@ export default function SyaratKetentuanPage() {
                   </ol>
                 </li>
                 <li>
-                  <strong>Kebijakan Refund (Pengembalian Dana):</strong> Jika kami gagal menyediakan pekerja pengganti dalam waktu 30 hari kerja setelah klaim disetujui, atau klien ingin membatalkan kontrak, klien berhak mengajukan pengembalian biaya administrasi (selama kewajiban gaji pekerja telah dipenuhi) sebesar 50% dibulan pertama, dan 30% dibulan selanjutnya.
+                  <strong>Kebijakan Refund (Pengembalian Dana):</strong> Jika kami gagal menyediakan pekerja pengganti dalam waktu 30 hari kerja setelah klaim disetujui, atau klien ingin membatalkan kontrak, klien berhak mengajukan pengembalian biaya administrasi (selama kewajiban gaji pekerja telah dipenuhi) sebesar 50% di bulan pertama, dan 30% di bulan selanjutnya.
                 </li>
               </ul>
             </div>
@@ -80,6 +80,29 @@ export default function SyaratKetentuanPage() {
                   Peringatan: Kami tidak bertanggung jawab atas pembayaran yang dilakukan ke rekening pribadi staf atau oknum yang mengatasnamakan perusahaan. Pastikan transfer hanya ke rekening PT.
                 </p>
               </div>
+            </div>
+          </section>
+
+          <hr className="my-8 border-slate-200" />
+
+          {/* 3. Alur Pemesanan & Ketentuan Kontrak */}
+          <section>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-700">
+                <FileCheck2 size={20} />
+              </div>
+              <h2 className="text-2xl font-bold text-slate-800">Alur Pemesanan &amp; Ketentuan Kerja</h2>
+            </div>
+            <div className="prose prose-slate text-slate-600 max-w-none">
+              <p>
+                Untuk memastikan penempatan pekerja berlangsung aman bagi kedua belah pihak (klien dan tenaga kerja), seluruh proses pemesanan mengikuti tahapan standar berikut:
+              </p>
+              <ol className="list-decimal pl-5 space-y-2 mt-4">
+                <li><strong>Pemilihan Kandidat &amp; Wawancara:</strong> Klien memilih profil kandidat sesuai kategori (ART, Baby Sitter, atau Perawat Lansia), lalu melakukan sesi wawancara via Video Call atau tatap muka langsung di kantor Lebak Bulus.</li>
+                <li><strong>Penandatanganan Kontrak Bermaterai:</strong> Setelah terjadi kesepakatan gaji pokok, hak cuti, dan ruang lingkup pekerjaan, kedua pihak menandatangani Surat Perjanjian Penempatan Kerja resmi yang mencakup rincian garansi penggantian.</li>
+                <li><strong>Pelunasan &amp; Pengantaran Pekerja:</strong> Pembayaran biaya administrasi diselesaikan melalui rekening resmi perusahaan sebelum atau saat pekerja diantar oleh tim lapangan kami ke alamat pengguna jasa.</li>
+                <li><strong>Pendampingan Selama Masa Garansi:</strong> Admin resmi tetap melakukan pemantauan berkala dan siap menjadi mediator apabila muncul kendala adaptasi selama masa garansi berlangsung.</li>
+              </ol>
             </div>
           </section>
         </div>

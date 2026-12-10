@@ -44,7 +44,7 @@ export default function Breadcrumbs({ crumbs }: BreadcrumbsProps) {
         />
       )}
       <nav className="inline-flex py-2.5 px-5 rounded-full bg-slate-50/80 border border-slate-100 shadow-sm backdrop-blur-sm mb-8 w-fit">
-        <ol className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500">
+        <ol className="flex flex-wrap items-center gap-2 text-sm font-medium text-slate-700">
           {crumbs.map((crumb, index) => {
             // Cek apakah ini adalah crumb terakhir dalam daftar
             const isLast = index === crumbs.length - 1;
@@ -55,7 +55,7 @@ export default function Breadcrumbs({ crumbs }: BreadcrumbsProps) {
                 {!isLast ? (
                   <Link 
                     href={crumb.path} 
-                    className="flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 hover:underline transition-colors"
+                    className="flex items-center gap-1.5 text-emerald-800 hover:text-emerald-950 hover:underline transition-colors"
                   >
                     {index === 0 && <Home size={14} className="mb-0.5" />}
                     {crumb.name}

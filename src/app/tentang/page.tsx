@@ -88,6 +88,8 @@ export default function TentangPage() {
                 alt="Tim PT Jasa Mandiri Agency"
                 width={800}
                 height={600}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                priority
                 className="rounded-3xl shadow-xl group-hover:shadow-2xl group-hover:scale-[1.02] transition-all duration-500 object-cover w-full h-[500px]"
               />
             </div>

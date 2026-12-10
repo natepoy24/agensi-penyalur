@@ -174,24 +174,25 @@ export default function LayananPage() {
                 className="bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden flex flex-col group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
               >
                 <div className={`relative w-full h-56 bg-gradient-to-br ${service.color} flex items-center justify-center p-6`}>
-                  <div className="relative w-full h-full group-hover:scale-110 transition-transform duration-500">
+                  <div className="relative w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
                     <Image
                       src={service.imageSrc}
                       alt={service.title}
-                      fill
-                      style={{ objectFit: "contain" }}
-                      className="drop-shadow-md"
+                      width={600}
+                      height={400}
+                      priority={index === 0}
+                      className="w-full h-full object-contain drop-shadow-md"
                     />
                   </div>
                 </div>
                 <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="text-2xl font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">{service.title}</h3>
+                  <h2 className="text-2xl font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">{service.title}</h2>
                   <p className="mt-3 text-slate-600 flex-grow leading-relaxed">{service.description}</p>
                   
                   <div className="mt-6 pt-6 border-t border-slate-100">
-                    <h4 className="font-bold text-slate-700 mb-4 text-sm uppercase tracking-wider">
+                    <h3 className="font-bold text-slate-700 mb-4 text-sm uppercase tracking-wider">
                       Sub-Kategori Layanan:
-                    </h4>
+                    </h3>
                     <ul className="space-y-4 text-slate-600 text-sm">
                       {service.subCategories.map((sub, subIndex) => (
                          <li key={subIndex} className="flex items-start group/item">
@@ -205,9 +206,9 @@ export default function LayananPage() {
                   </div>
 
                   <div className="mt-6 pt-6 border-t border-slate-100 bg-slate-50 -mx-8 px-8 pb-8 -mb-8">
-                    <h4 className="font-bold text-slate-700 text-sm uppercase tracking-wider mt-4">
+                    <h3 className="font-bold text-slate-700 text-sm uppercase tracking-wider mt-4">
                       Estimasi Gaji Tahun 2026
-                    </h4>
+                    </h3>
                     <p className="text-slate-800 text-xl font-black mt-2">
                       {service.salary}
                     </p>
@@ -230,9 +231,9 @@ export default function LayananPage() {
           {/* Sistem Penempatan & Garansi */}
           <div className="mt-24 max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h3 className="text-3xl md:text-4xl font-bold text-slate-800">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-800">
                 Sistem Penempatan & Garansi
-              </h3>
+              </h2>
               <p className="mt-4 text-lg text-slate-600">
                 Kami menawarkan sistem yang fleksibel dan transparan untuk kenyamanan Anda.
               </p>
@@ -246,15 +247,15 @@ export default function LayananPage() {
                   <div className="bg-blue-100 p-3 rounded-2xl">
                     <BadgeCheck className="w-8 h-8 text-blue-600" />
                   </div>
-                  <h4 className="text-2xl font-bold text-slate-800">Area Jabodetabek</h4>
+                  <h3 className="text-2xl font-bold text-slate-800">Area Jabodetabek</h3>
                 </div>
 
                 <div className="space-y-8">
                   <div>
-                    <h5 className="text-lg font-bold text-slate-700 flex items-center gap-2">
+                    <h4 className="text-lg font-bold text-slate-700 flex items-center gap-2">
                       <span className="bg-slate-100 w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span> 
                       Sistem Permanen
-                    </h5>
+                    </h4>
                     <ul className="mt-3 space-y-3 text-slate-600 ml-8 text-sm leading-relaxed">
                       <li className="relative before:content-[''] before:absolute before:-left-4 before:top-2 before:w-1.5 before:h-1.5 before:bg-blue-400 before:rounded-full">
                         <strong className="text-slate-700">Garansi:</strong> 3 bulan dengan hak penggantian hingga 3 kali.
@@ -266,10 +267,10 @@ export default function LayananPage() {
                   </div>
                   
                   <div>
-                    <h5 className="text-lg font-bold text-slate-700 flex items-center gap-2">
+                    <h4 className="text-lg font-bold text-slate-700 flex items-center gap-2">
                       <span className="bg-slate-100 w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span> 
                       Sistem Kontrak
-                    </h5>
+                    </h4>
                     <ul className="mt-3 space-y-3 text-slate-600 ml-8 text-sm leading-relaxed">
                       <li className="relative before:content-[''] before:absolute before:-left-4 before:top-2 before:w-1.5 before:h-1.5 before:bg-blue-400 before:rounded-full"><strong className="text-slate-700">Kontrak:</strong> Durasi 1 tahun.</li>
                       <li className="relative before:content-[''] before:absolute before:-left-4 before:top-2 before:w-1.5 before:h-1.5 before:bg-blue-400 before:rounded-full"><strong className="text-slate-700">Garansi:</strong> 6 bulan dengan hak penggantian hingga 2 kali.</li>
@@ -293,12 +294,12 @@ export default function LayananPage() {
                   <div className="bg-slate-100 p-3 rounded-2xl">
                     <BadgeCheck className="w-8 h-8 text-slate-600" />
                   </div>
-                  <h4 className="text-2xl font-bold text-slate-800">Luar Jabodetabek</h4>
+                  <h3 className="text-2xl font-bold text-slate-800">Luar Jabodetabek</h3>
                 </div>
 
                 <div className="space-y-8">
                   <div>
-                    <h5 className="text-lg font-bold text-slate-700">Sistem Kontrak Eksklusif</h5>
+                    <h4 className="text-lg font-bold text-slate-700">Sistem Kontrak Eksklusif</h4>
                     <ul className="mt-4 space-y-4 text-slate-600 text-sm leading-relaxed">
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />
@@ -333,17 +334,17 @@ export default function LayananPage() {
 
           {/* SEO Content */}
             <div className="mt-24 bg-gradient-to-b from-white to-slate-50 p-10 md:p-14 rounded-[2.5rem] shadow-sm border border-slate-100 max-w-4xl mx-auto text-center">
-               <h3 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight mb-6">
+               <h2 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight mb-6">
                   Mengapa Memilih Layanan dari Jasa Mandiri?
-                 </h3>
+                 </h2>
                   <p className="text-slate-600 leading-loose text-lg font-light">
-                    Mencari <strong className="font-semibold text-emerald-600">penyalur ART terpercaya di Jakarta</strong> dan sekitarnya bisa menjadi tantangan. Kami menyederhanakan prosesnya
-                   dengan menyediakan <strong className="font-semibold text-emerald-600">jasa pekerja rumah tangga</strong> yang telah terverifikasi. Kebutuhan akan{" "}
-                   <Link href="/layanan/baby-sitter" className="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline transition-colors">
+                    Mencari <strong className="font-semibold text-emerald-800">penyalur ART terpercaya di Jakarta</strong> dan sekitarnya bisa menjadi tantangan. Kami menyederhanakan prosesnya
+                   dengan menyediakan <strong className="font-semibold text-emerald-800">jasa pekerja rumah tangga</strong> yang telah terverifikasi. Kebutuhan akan{" "}
+                   <Link href="/layanan/baby-sitter" className="font-semibold text-emerald-800 hover:text-emerald-950 hover:underline transition-colors">
                      baby sitter profesional
                     </Link>{" "}
                       atau{" "}
-                    <Link href="/layanan/perawat-lansia" className="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline transition-colors">
+                    <Link href="/layanan/perawat-lansia" className="font-semibold text-emerald-800 hover:text-emerald-950 hover:underline transition-colors">
                      perawat lansia non-medis
                     </Link>{" "}
                     yang sabar juga menjadi prioritas kami.

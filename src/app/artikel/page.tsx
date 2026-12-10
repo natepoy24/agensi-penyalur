@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import FaqAccordion from '@/components/layout/FaqAccordion';
-import { Eye, FileText } from "lucide-react";
+import ArtikelListClient from '@/components/artikel/ArtikelListClient';
 import { buildPageMetadata } from "@/app/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -104,73 +104,7 @@ export default async function ArtikelDaftarPage() {
             </div>
           </div>
 
-          {articles && articles.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-              {articles.map((article) => {
-                // Pecah tag menjadi array
-                const tagsArray = article.tags 
-                  ? article.tags.split(',').map((t: string) => t.trim()).filter(Boolean) 
-                  : [];
-
-                return (
-                  <Link href={`/artikel/${article.slug}`} prefetch={false} key={article.id} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
-                    
-                    {/* Image Thumbnail */}
-                    <div className="w-full aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                      <img
-                        src={article.gambar_url || "/Image/placeholder.png"}
-                        alt={article.judul}
-                        width={640}
-                        height={480}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      
-                      {/* Badge Views di atas gambar */}
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm border border-white/50">
-                        <Eye className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                        <span className="text-xs font-bold text-slate-800">{article.views || 0}</span>
-                      </div>
-                    </div>
-
-                    <div className="p-8 flex flex-col flex-1">
-                      
-                      {/* Tanggal Publish */}
-                      <div className="text-xs font-bold text-emerald-600 mb-3 uppercase tracking-widest">
-                        {new Date(article.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      </div>
-                      
-                      <h3 className="text-2xl font-black text-slate-800 leading-tight mb-4 group-hover:text-emerald-600 transition-colors line-clamp-2">
-                        {article.judul}
-                      </h3>
-
-                      {/* MENAMPILKAN TAGS PADA CARD */}
-                      <div className="mt-auto pt-6 border-t border-slate-100 flex flex-wrap gap-2">
-                        {tagsArray.slice(0, 3).map((tag: string) => (
-                          <span key={tag} className="px-3 py-1 bg-slate-50 text-slate-500 text-xs font-bold uppercase tracking-wider rounded-lg border border-slate-200 group-hover:bg-emerald-50 group-hover:text-emerald-700 group-hover:border-emerald-200 transition-colors">
-                            #{tag}
-                          </span>
-                        ))}
-                        {tagsArray.length > 3 && (
-                          <span className="px-3 py-1 bg-slate-50 text-slate-400 text-xs font-bold rounded-lg border border-slate-200">
-                            +{tagsArray.length - 3}
-                          </span>
-                        )}
-                      </div>
-                      
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="text-center py-24 bg-slate-50 rounded-[2.5rem] border border-dashed border-slate-200 mb-24 max-w-4xl mx-auto">
-              <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" aria-hidden="true" />
-              <h3 className="text-2xl font-bold text-slate-800 mb-2">Belum ada artikel publik</h3>
-              <p className="text-slate-500 font-light">Artikel yang diterbitkan akan muncul di sini.</p>
-            </div>
-          )}
+          <ArtikelListClient articles={articles ?? []} />
 
           {/* FAQ Section */}
           <div className="max-w-4xl mx-auto">

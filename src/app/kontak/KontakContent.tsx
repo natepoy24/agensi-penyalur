@@ -3,6 +3,7 @@
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import { useState } from 'react';
 import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 interface FAQItem {
   question: string;
@@ -37,8 +38,16 @@ export default function KontakContent() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Data Formulir yang Terkirim:", formData);
-    alert('Fungsionalitas kirim email akan dibuat nanti.');
+    const nama = formData.name.trim();
+    const email = formData.email.trim();
+    const pesan = formData.message.trim();
+    if (!nama || !email || !pesan) return;
+
+    const waText = `Halo Jasa Mandiri Agency,\n\nNama: ${nama}\nEmail: ${email}\nPesan:\n${pesan}`;
+    const waUrl = `https://api.whatsapp.com/send?phone=628818009992&text=${encodeURIComponent(waText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    toast.success('Pesan disiapkan di WhatsApp resmi Admin Utama.');
+    setFormData({ name: '', email: '', message: '' });
   };
 
   return (
@@ -52,6 +61,7 @@ export default function KontakContent() {
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
           
           <div className="relative z-10 space-y-10">
+            <h2 className="sr-only">Informasi Kontak Resmi</h2>
             <div className="flex items-start gap-6">
               <div className="bg-emerald-500/20 p-4 rounded-2xl shrink-0">
                 <MapPin className="w-8 h-8 text-emerald-400" />
@@ -108,7 +118,7 @@ export default function KontakContent() {
         <div className="bg-white p-10 md:p-12 rounded-[2.5rem] shadow-sm border border-slate-100 relative">
           <div className="mb-8">
             <h2 className="text-3xl font-black text-slate-800 mb-2">Kirim Pesan</h2>
-            <p className="text-slate-500 font-light">Isi formulir di bawah ini dan tim kami akan segera menghubungi Anda.</p>
+            <p className="text-slate-700 font-light">Isi formulir di bawah ini dan tim kami akan segera menghubungi Anda.</p>
           </div>
           
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -127,7 +137,7 @@ export default function KontakContent() {
             <div className="pt-2">
               <button type="submit" className="w-full py-4 px-6 bg-emerald-700 text-white font-bold rounded-2xl hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-600/20 transition-all duration-300 flex items-center justify-center gap-2">
                 <Send className="w-5 h-5" />
-                Kirim Pesan
+                Kirim Pesan via WhatsApp
               </button>
             </div>
           </form>

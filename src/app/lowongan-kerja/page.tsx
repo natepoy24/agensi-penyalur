@@ -138,10 +138,6 @@ export default async function LowonganKerjaPage() {
   const jobsList: LowonganKerja[] = (dbJobs && dbJobs.length > 0) ? dbJobs : DEFAULT_JOBS;
 
   const faqSchema = generateSchema("faq", faqData);
-  const breadcrumbsSchema = generateSchema("breadcrumbs", [
-    { name: 'Beranda', path: '/' },
-    { name: 'Lowongan Kerja', path: '/lowongan-kerja' },
-  ]);
 
   return (
     <div>
@@ -149,12 +145,6 @@ export default async function LowonganKerjaPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
-      {breadcrumbsSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
         />
       )}
 
@@ -215,12 +205,12 @@ export default async function LowonganKerjaPage() {
                       </p>
 
                       <div className="space-y-2 mb-6 text-sm text-slate-700 font-medium">
-                        <div className="flex items-center text-emerald-600 font-semibold">
+                        <div className="flex items-center text-emerald-800 font-semibold">
                           <DollarSign className="w-4 h-4 mr-2" />
                           <span>Rp {Number(job.gaji_min).toLocaleString('id-ID')} - Rp {Number(job.gaji_max).toLocaleString('id-ID')} / bulan</span>
                         </div>
-                        <div className="flex items-center text-slate-500">
-                          <MapPin className="w-4 h-4 mr-2 text-slate-400" />
+                        <div className="flex items-center text-slate-700">
+                          <MapPin className="w-4 h-4 mr-2 text-slate-500" />
                           <span>{job.lokasi || 'Jakarta Selatan'}, {job.provinsi || 'DKI Jakarta'}</span>
                         </div>
                       </div>
@@ -229,7 +219,7 @@ export default async function LowonganKerjaPage() {
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                       <Link
                         href={`/lowongan-kerja/${job.slug}`}
-                        className="text-blue-600 font-bold text-sm inline-flex items-center group-hover:translate-x-1 transition-transform"
+                        className="text-blue-700 font-bold text-sm inline-flex items-center group-hover:translate-x-1 transition-transform"
                       >
                         Lihat Detail & Syarat <ArrowRight className="w-4 h-4 ml-1" />
                       </Link>
@@ -250,7 +240,7 @@ export default async function LowonganKerjaPage() {
                 </div>
                 <div>
                   <h2 className="text-2xl font-black text-slate-800">Kualifikasi Pelamar</h2>
-                  <p className="text-slate-500 font-medium">Persyaratan Umum Pendaftaran</p>
+                  <p className="text-slate-600 font-medium">Persyaratan Umum Pendaftaran</p>
                 </div>
               </div>
 
@@ -322,8 +312,8 @@ export default async function LowonganKerjaPage() {
                           >
                             0881-800-9992 (Admin Utama - Klik untuk Chat WA)
                           </a>
-                          <a href="https://wa.me/628119119996" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0881-800-9992</a>
-                          <a href="https://wa.me/6282122415552" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0821-2241-5552</a>
+                          <a href="https://wa.me/6282122415552" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0821-2241-5552 (Admin 1)</a>
+                          <a href="https://wa.me/6281323337872" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0813-2333-7872 (Admin 2)</a>
                         </div>
                       </div>
                     </div>

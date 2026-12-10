@@ -135,7 +135,7 @@ export async function generateMetadata(
       publishedTime: article.published_at || article.created_at,
       modifiedTime: article.created_at,
       authors: ['Jasa Mandiri Agency'],
-      images: [...articleImage, ...previousImages],
+      images: articleImage.length > 0 ? articleImage : previousImages,
     },
 
     twitter: {
@@ -266,9 +266,9 @@ export default async function ArtikelDetailPage({ params }: Props) {
 
             return (
               <div className="relative z-10 max-w-2xl mx-auto">
-                <h3 className="text-2xl md:text-3xl font-black text-white mb-4 leading-snug">
+                <h2 className="text-2xl md:text-3xl font-black text-white mb-4 leading-snug">
                   {ctaTitle}
-                </h3>
+                </h2>
                 <p className="text-emerald-50 mb-8 text-base md:text-lg opacity-90 leading-relaxed font-light">
                   {ctaDesc}
                 </p>

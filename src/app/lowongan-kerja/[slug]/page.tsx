@@ -141,8 +141,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!job) {
     notFound();
   }
+  const metaTitle =
+    job.judul.length > 42
+      ? `Lowongan ${job.kategori} (${job.lokasi || 'Jakarta'})`
+      : job.judul;
   return buildPageMetadata({
-    title: job.judul,
+    title: metaTitle,
     description: job.deskripsi.length > 155 ? job.deskripsi.substring(0, 152).trimEnd() + '...' : job.deskripsi,
     path: `/lowongan-kerja/${slug}`,
     keywords: [job.kategori.toLowerCase(), "lowongan kerja live in", "penyalur resmi art", "loker babysitter", "loker perawat lansia"],
@@ -173,12 +177,6 @@ export default async function LowonganDetailPage({ params }: PageProps) {
     isEvergreen: job.is_evergreen,
   }) : null;
 
-  const breadcrumbsSchema = generateSchema("breadcrumbs", [
-    { name: 'Beranda', path: '/' },
-    { name: 'Lowongan Kerja', path: '/lowongan-kerja' },
-    { name: job.judul, path: `/lowongan-kerja/${job.slug}` },
-  ]);
-
   const waText = encodeURIComponent(
     `Halo Admin PT Jasa Mandiri Agency, saya ingin melamar posisi: ${job.judul} (Slug: ${job.slug})`
   );
@@ -190,12 +188,6 @@ export default async function LowonganDetailPage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema, null, 2) }}
-        />
-      )}
-      {breadcrumbsSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
         />
       )}
 
@@ -256,7 +248,7 @@ export default async function LowonganDetailPage({ params }: PageProps) {
                 <DollarSign className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-slate-500 font-medium">Gaji Pokok / Bulan</p>
+                <p className="text-xs text-slate-600 font-medium">Gaji Pokok / Bulan</p>
                 <p className="text-base font-bold text-slate-900">
                   Rp {Number(job.gaji_min).toLocaleString('id-ID')} - Rp {Number(job.gaji_max).toLocaleString('id-ID')}
                 </p>
@@ -268,7 +260,7 @@ export default async function LowonganDetailPage({ params }: PageProps) {
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-slate-500 font-medium">Lokasi Penempatan</p>
+                <p className="text-xs text-slate-600 font-medium">Lokasi Penempatan</p>
                 <p className="text-base font-bold text-slate-900">{job.lokasi}, {job.provinsi}</p>
               </div>
             </div>
@@ -278,7 +270,7 @@ export default async function LowonganDetailPage({ params }: PageProps) {
                 <Briefcase className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-slate-500 font-medium">Sistem Kerja</p>
+                <p className="text-xs text-slate-600 font-medium">Sistem Kerja</p>
                 <p className="text-base font-bold text-slate-900">{job.tipe_sistem_kerja || 'Live-In (Menginap)'}</p>
               </div>
             </div>

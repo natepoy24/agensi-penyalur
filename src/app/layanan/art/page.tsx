@@ -116,20 +116,20 @@ export default function LayananARTPage() {
               Yayasan Penyalur ART Resmi:<br className="hidden md:block"/> Beres, Cekatan, Tanpa Drama
             </h1>
             <p className="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed font-light">
-              Pulang kerja dengan stamina habis, badan letih, tapi rumah dalam kondisi berantakan, dan cucian menumpuk? Bapak/Ibu tidak perlu tersiksa seperti itu tiap hari. Di <Link href="/tentang" className="text-blue-600 hover:text-blue-800 hover:underline font-semibold transition-colors">Jasa Mandiri</Link>, kami menyaring calon <strong className="font-semibold text-slate-800">pembantu rumah tangga (ART)</strong> yang staminanya prima dan siap membereskan sudut-sudut kotor rumah Anda.
+              Pulang kerja dengan stamina habis, badan letih, tapi rumah dalam kondisi berantakan, dan cucian menumpuk? Bapak/Ibu tidak perlu tersiksa seperti itu tiap hari. Di <Link href="/tentang" className="text-blue-800 hover:text-blue-950 hover:underline font-semibold transition-colors">Jasa Mandiri</Link>, kami menyaring calon <strong className="font-semibold text-slate-800">pembantu rumah tangga (ART)</strong> yang staminanya prima dan siap membereskan sudut-sudut kotor rumah Anda.
             </p>
           </section>
 
           {/* Gambar Utama */}
-          <section className="relative w-full h-[350px] md:h-[500px] mb-24 rounded-[2.5rem] overflow-hidden shadow-2xl group">
+          <section className="relative w-full max-w-4xl mx-auto aspect-[3/2] mb-24 rounded-[2.5rem] overflow-hidden shadow-2xl bg-gradient-to-br from-blue-50 to-white border border-blue-100 group">
             <Image
               src="/Image/prt.svg"
               alt="Asisten rumah tangga (ART) sedang membersihkan kaca dan menyapu lantai"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-700"
+              width={900}
+              height={600}
+              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/20 to-transparent"></div>
           </section>
 
           {/* Value Prop */}
@@ -168,7 +168,7 @@ export default function LayananARTPage() {
           {/* Tabel Perbandingan */}
           <section className="max-w-5xl mx-auto mb-24">
             <div className="text-center mb-12">
-              <h3 className="text-3xl md:text-4xl font-bold text-slate-800">Bedanya Jasa Mandiri vs Jalur Calo Bebas</h3>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-800">Bedanya Jasa Mandiri vs Jalur Calo Bebas</h2>
               <p className="text-slate-600 mt-4 text-lg font-light">Keteledoran menyaring latar belakang bisa berakibat di masa depan. Serahkan filtrasi asisten rumah tangga pada ahlinya.</p>
             </div>
             <div className="overflow-x-auto rounded-3xl border border-slate-100 shadow-lg">
@@ -214,7 +214,7 @@ export default function LayananARTPage() {
             <div className="grid md:grid-cols-2 gap-8 relative z-10">
               {subKategoriART.map((item, index) => (
                 <div key={index} className="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                  <h4 className="text-xl font-bold text-blue-700 mb-3">{item.title}</h4>
+                  <h3 className="text-xl font-bold text-blue-800 mb-3">{item.title}</h3>
                   <p className="text-slate-600 leading-relaxed font-light">{item.description}</p>
                 </div>
               ))}
@@ -237,7 +237,7 @@ export default function LayananARTPage() {
           <section className="text-center bg-emerald-900 rounded-[2.5rem] p-10 md:p-16 max-w-5xl mx-auto text-white shadow-2xl relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/50 to-transparent"></div>
             <div className="relative z-10">
-              <h3 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Rumah Terurus Rapi, Karier Majikan Melejit</h3>
+              <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight">Rumah Terurus Rapi, Karier Majikan Melejit</h2>
               <p className="text-emerald-100 mb-10 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed">
                 Ambil handphone Anda, tuangkan keluhan soal cucian atau setrikaan. Konsultasikan bebas kapan saja dengan Admin spesialis rekrutmen yayasan kami.
               </p>

@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import TagSelector from "@/components/artikel/TagSelector";
+import { compressImageToWebp } from "@/utils/compressImage";
 
 const LexicalEditor = dynamic(() => import("@/components/artikel/LexicalEditor"), {
   ssr: false,
@@ -39,6 +40,7 @@ export default function TambahArtikelPage() {
   const editorContentRef = useRef("");
   const formRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const compressedFileRef = useRef<File | null>(null);
 
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
 
@@ -53,15 +55,18 @@ export default function TambahArtikelPage() {
     e.target.style.height = `${e.target.scrollHeight}px`;
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 3 * 1024 * 1024) {
         toast.error("Ukuran foto maksimal adalah 3MB.");
         e.target.value = "";
+        compressedFileRef.current = null;
         return;
       }
-      setCoverPreview(URL.createObjectURL(file));
+      const optimized = await compressImageToWebp(file, 1200, 0.82);
+      compressedFileRef.current = optimized;
+      setCoverPreview(URL.createObjectURL(optimized));
     }
   };
 
@@ -82,10 +87,13 @@ export default function TambahArtikelPage() {
   };
 
   const handleFormSubmit = (formData: FormData) => {
-    const imageFile = formData.get("gambar_utama") as File;
+    const imageFile = compressedFileRef.current || (formData.get("gambar_utama") as File);
     if (imageFile && imageFile.size > 3 * 1024 * 1024) {
       toast.error("Ukuran foto maksimal adalah 3MB. Silakan kompres foto Anda.");
       return;
+    }
+    if (compressedFileRef.current) {
+      formData.set("gambar_utama", compressedFileRef.current);
     }
 
     if (!editorContentRef.current || editorContentRef.current.length < 50) {

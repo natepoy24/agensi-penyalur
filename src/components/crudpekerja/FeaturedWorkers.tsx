@@ -40,7 +40,7 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
             />
             <div>
               <h3 className="text-xl font-bold text-gray-900">{worker.nama}</h3>
-              <p className="text-blue-600 font-semibold">{worker.kategori}</p>
+              <p className="text-blue-700 font-semibold">{worker.kategori}</p>
             </div>
           </div>
           <div className="flex flex-col items-end gap-2">

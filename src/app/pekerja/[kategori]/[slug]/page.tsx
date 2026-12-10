@@ -7,6 +7,7 @@ import ImageLightbox from '@/components/crudpekerja/ImageLightbox';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import slugify from 'slugify';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const revalidate = 3600;
 
@@ -57,11 +58,15 @@ export async function generateMetadata(
     notFound();
   }
 
+  const kategoriSlug = slugify(pekerja.kategori, { lower: true, strict: true });
+  if (kategori !== kategoriSlug) {
+    notFound();
+  }
+
   const title = `${pekerja.nama} - ${pekerja.kategori} (${pekerja.lokasi})`;
   const description = `Lihat profil lengkap ${pekerja.nama}, ${pekerja.kategori} berpengalaman ${pekerja.pengalaman} tahun asal ${pekerja.lokasi}. Gaji Rp ${pekerja.gaji?.toLocaleString('id-ID')}. Status: ${pekerja.status}.`;
-
-  const kategoriSlug = slugify(pekerja.kategori, { lower: true, strict: true });
   const pageUrl = `https://penyalurkerja.com/pekerja/${kategoriSlug}/${pekerja.slug}`;
+  const ogImage = pekerja.fotoUrl || '/Image/og-banner.jpg';
 
   return {
     title: title,
@@ -73,14 +78,14 @@ export async function generateMetadata(
       title: title,
       description: description,
       url: pageUrl,
-      images: [pekerja.fotoUrl],
+      images: [ogImage],
       type: 'profile',
     },
     twitter: {
       card: 'summary_large_image',
       title: title,
       description: description,
-      images: [pekerja.fotoUrl],
+      images: [ogImage],
     },
   };
 }
@@ -96,16 +101,20 @@ export default async function PekerjaDetailPage({ params }: Props) {
   }
 
   const kategoriSlug = slugify(pekerja.kategori, { lower: true, strict: true });
+  if (kategori !== kategoriSlug) {
+    notFound();
+  }
+
   const whatsappUrl = `https://api.whatsapp.com/send?phone=628818009992&text=${encodeURIComponent(`Halo, apakah ${pekerja.kategori} dengan nama ${pekerja.nama} masih tersedia?`)}`;
+  const schemaImage = pekerja.fotoUrl || 'https://penyalurkerja.com/Image/og-banner.jpg';
 
   // Schema Person
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": pekerja.nama,
-    "image": pekerja.fotoUrl,
+    "image": schemaImage,
     "jobTitle": pekerja.kategori,
-    "gender": "Female",
     "age": pekerja.umur,
     "nationality": pekerja.suku,
     "description": pekerja.deskripsi,
@@ -128,7 +137,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": `Jasa ${pekerja.kategori} - ${pekerja.nama}`,
-    "image": pekerja.fotoUrl,
+    "image": schemaImage,
     "description": `Layanan ${pekerja.kategori} profesional oleh ${pekerja.nama}, pengalaman ${pekerja.pengalaman} tahun.`,
     "brand": {
       "@type": "Brand",
@@ -207,7 +216,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
 
               <div className="mt-6 border-t pt-6 text-slate-600 space-y-4">
                 <div className="flex items-center gap-3"><User /><span>Usia: <strong>{pekerja.umur} tahun</strong></span></div>
-                <div className="flex items-center gap-3"><Users /><span>Suku: <strong>{pekerja.suku}</strong></span></div>
+                <div className="flex items-center gap-3"><Users /><span>Suku: <strong>{pekerja.suku || '-'}</strong></span></div>
                 <div className="flex items-center gap-3"><Briefcase /><span>Pengalaman: <strong>{pekerja.pengalaman} tahun</strong></span></div>
                 <div className="flex items-center gap-3"><MapPin /><span>Kota Asal: <strong>{pekerja.lokasi}</strong></span></div>
                 <div className="flex items-center gap-3"><Wallet /><span>Gaji: <strong>Rp {formatRupiah(pekerja.gaji)} / bulan</strong></span></div>
@@ -293,6 +302,29 @@ export default async function PekerjaDetailPage({ params }: Props) {
                 >
                   Jadwalkan Wawancara
                 </a>
+              </div>
+
+              <div className="mt-10 pt-8 border-t border-slate-200">
+                <h2 className="text-xl font-bold text-slate-900 mb-4">
+                  Prosedur Wawancara &amp; Garansi Penempatan
+                </h2>
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                  Setiap kandidat {pekerja.kategori} di PT Jasa Mandiri Agency telah melalui verifikasi identitas resmi (KTP asli, Kartu Keluarga, dan domisili asal), pemeriksaan latar belakang keluarga, serta pengarahan standar etika kerja rumah tangga sebelum ditempatkan ke rumah pengguna jasa di area Jabodetabek maupun luar kota. Seluruh penempatan dinaungi perusahaan berizin resmi tanpa perantara perorangan.
+                </p>
+                <div className="grid sm:grid-cols-3 gap-4 text-sm">
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="font-bold text-slate-800 mb-1">1. Wawancara Fleksibel</p>
+                    <p className="text-slate-600">Konsultasikan kebutuhan keluarga Anda lalu jadwalkan wawancara langsung via Video Call WhatsApp atau tatap muka di kantor resmi Lebak Bulus, Jakarta Selatan.</p>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="font-bold text-slate-800 mb-1">2. Kontrak Resmi</p>
+                    <p className="text-slate-600">Seluruh kesepakatan gaji bulanan, hari libur atau cuti, tanggung jawab harian, serta hak dan kewajiban dituangkan dalam perjanjian kerja bermaterai.</p>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="font-bold text-slate-800 mb-1">3. Garansi Penggantian</p>
+                    <p className="text-slate-600">Dilindungi masa garansi penempatan resmi hingga 3 kali penggantian kandidat dan kebijakan pengembalian sesuai halaman <Link href="/syarat-ketentuan" className="text-emerald-800 font-semibold underline hover:text-emerald-950">Syarat &amp; Ketentuan</Link>.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
