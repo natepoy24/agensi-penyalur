@@ -264,7 +264,7 @@ export default async function HomePage() {
           Masih punya pertanyaan?
           <a
             href="https://api.whatsapp.com/send?phone=628818009992&text=Halo%20Jasa%20Mandiri,%20saya%20ingin%20bertanya."
-            className="text-emerald-600 hover:underline font-semibold ml-1"
+            className="text-emerald-800 hover:underline font-semibold ml-1"
             target="_blank"
             rel="noreferrer"
           >

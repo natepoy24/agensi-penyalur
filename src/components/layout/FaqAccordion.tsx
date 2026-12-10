@@ -66,9 +66,9 @@ export default function FaqAccordion({ faqData }: { faqData: FaqItemData[] }) {
   return (
     <section className="mt-20 max-w-4xl mx-auto px-4">
       <div className="text-center mb-12">
-        <span className="text-emerald-600 font-semibold tracking-wider text-sm uppercase mb-2 block">Pusat Bantuan</span>
+        <span className="text-emerald-800 font-semibold tracking-wider text-sm uppercase mb-2 block">Pusat Bantuan</span>
         <h3 className="text-3xl md:text-4xl font-bold text-slate-900">Pertanyaan Umum (FAQ)</h3>
-        <p className="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">Kami mengumpulkan pertanyaan yang sering ditanyakan untuk membantu Anda memahami layanan kami lebih baik.</p>
+        <p className="mt-4 text-lg text-slate-700 max-w-2xl mx-auto">Kami mengumpulkan pertanyaan yang sering ditanyakan untuk membantu Anda memahami layanan kami lebih baik.</p>
       </div>
       <div className="space-y-4">
         {faqData.map((item, index) => (
