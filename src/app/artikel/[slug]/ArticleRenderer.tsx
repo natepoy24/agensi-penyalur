@@ -71,6 +71,7 @@ export default function ArticleRenderer({ article }: { article: Artikel }) {
                 sizes="(min-width: 1024px) 896px, 100vw"
                 className="object-cover"
                 priority
+                fetchPriority="high"
               />
             ) : (
               <Image
@@ -80,6 +81,7 @@ export default function ArticleRenderer({ article }: { article: Artikel }) {
                 sizes="(min-width: 1024px) 896px, 100vw"
                 className="object-cover"
                 priority
+                fetchPriority="high"
               />
             )}
           </div>

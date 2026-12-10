@@ -181,6 +181,7 @@ export default function LayananPage() {
                       width={600}
                       height={400}
                       priority={index === 0}
+                      fetchPriority={index === 0 ? "high" : undefined}
                       className="w-full h-full object-contain drop-shadow-md"
                     />
                   </div>

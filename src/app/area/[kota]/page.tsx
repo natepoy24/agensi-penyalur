@@ -88,7 +88,7 @@ export default async function AreaLandingPage(props: { params: Promise<{ kota: s
       {/* Hero Section */}
       <section className="relative bg-emerald-900 text-white py-20 px-4 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-           <Image src="/Image/hero-image.webp" alt="seorang baby sitter profesional sedang mengasuh anak" fill className="object-cover" priority />
+           <Image src="/Image/hero-image.webp" alt="seorang baby sitter profesional sedang mengasuh anak" fill sizes="100vw" className="object-cover" priority fetchPriority="high" />
         </div>
         <div className="container mx-auto relative z-10 text-center">
           <span className="inline-block py-1 px-3 rounded-full bg-emerald-800 text-emerald-200 text-sm font-semibold mb-4 border border-emerald-700">

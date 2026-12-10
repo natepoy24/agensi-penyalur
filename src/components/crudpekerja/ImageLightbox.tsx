@@ -37,6 +37,7 @@ export default function ImageLightbox({ src, alt }: ImageLightboxProps) {
           sizes="(min-width: 768px) 33vw, 100vw"
           style={{ objectFit: 'cover' }}
           priority
+          fetchPriority="high"
         />
       </div>
 

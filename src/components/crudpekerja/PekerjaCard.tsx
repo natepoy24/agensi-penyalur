@@ -96,6 +96,7 @@ export default function PekerjaCard({ pekerja, priority = false }: { pekerja: Pe
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           loading={priority ? "eager" : "lazy"}
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           style={{ objectFit: "cover" }}
           className={`transition-transform duration-700 group-hover:scale-105 ${pekerja.status === "Akan Tersedia" ? "grayscale opacity-80" : ""}`}
         />

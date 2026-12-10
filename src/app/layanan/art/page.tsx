@@ -129,6 +129,7 @@ export default function LayananARTPage() {
               height={600}
               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
               priority
+              fetchPriority="high"
             />
           </section>
 
