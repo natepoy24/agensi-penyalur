@@ -2,13 +2,33 @@
 "use client";
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
+import { createClient } from '@/utils/supabase/client';
 import SignOutButton from './SignOutButton';
 
-export default function Header({ user }: { user: User | null }) {
+export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -21,10 +41,12 @@ export default function Header({ user }: { user: User | null }) {
 
           {/* BAGIAN 1: LOGO (Kiri) */}
           <div className="flex items-center shrink-0">
-            <Link href="/" aria-label="Beranda Jasa Mandiri" className="flex flex-row items-center gap-2 sm:gap-3">
+            <Link href="/" className="flex flex-row items-center gap-2 sm:gap-3">
               <img
                 src="/Image/Logo-jm.webp"
                 alt="Logo Jasa Mandiri"
+                width={56}
+                height={56}
                 className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105"
               />
 
@@ -95,7 +117,7 @@ export default function Header({ user }: { user: User | null }) {
                 </div>
               </>
             ) : (
-              <Link href="/admin/login" className="px-5 py-2.5 text-[15px] font-semibold bg-emerald-500 text-white rounded-full hover:bg-emerald-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap">
+              <Link href="/admin/login" className="px-5 py-2.5 text-[15px] font-semibold bg-emerald-700 text-white rounded-full hover:bg-emerald-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap">
                 Login Admin
               </Link>
             )}
@@ -166,7 +188,7 @@ export default function Header({ user }: { user: User | null }) {
             ) : (
               <Link
                 href="/admin/login"
-                className="w-full text-center px-6 py-3 bg-emerald-500 text-white font-semibold rounded-xl hover:bg-emerald-600 hover:shadow-lg transition-all"
+                className="w-full text-center px-6 py-3 bg-emerald-700 text-white font-semibold rounded-xl hover:bg-emerald-800 hover:shadow-lg transition-all"
                 onClick={closeMenu}
               >
                 Login Admin

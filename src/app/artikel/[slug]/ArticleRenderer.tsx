@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect } from "react";
+import { Calendar, Eye } from "lucide-react";
 import { incrementViews } from "@/app/actions";
 
 const LexicalEditor = dynamic(() => import("@/components/artikel/LexicalEditor"), {
@@ -24,7 +25,14 @@ interface Artikel {
 
 export default function ArticleRenderer({ article }: { article: Artikel }) {
   useEffect(() => {
-    // Memanggil fungsi incrementViews secara tidak langsung agar tidak memblokir render UI
+    const viewKey = `viewed_artikel_${article.slug}`;
+    try {
+      if (sessionStorage.getItem(viewKey)) return;
+      sessionStorage.setItem(viewKey, "1");
+    } catch {
+      // Abaikan jika storage diblokir
+    }
+    // Memanggil fungsi incrementViews maksimal 1x per sesi untuk menghemat Vercel Function invocations
     incrementViews(article.slug).catch(console.error);
   }, [article.slug]);
 
@@ -59,7 +67,7 @@ export default function ArticleRenderer({ article }: { article: Artikel }) {
             
             <div className="flex flex-wrap items-center justify-center gap-3">
               <p className="inline-flex items-center gap-2 bg-slate-50 border border-slate-100 text-slate-600 px-5 py-2.5 rounded-full text-sm font-semibold">
-                <span className="material-symbols-outlined text-[18px]">calendar_today</span>
+                <Calendar className="w-4 h-4" aria-hidden="true" />
                 {new Date(article.published_at || article.created_at || new Date()).toLocaleDateString('id-ID', {
                   year: 'numeric',
                   month: 'long',
@@ -69,7 +77,7 @@ export default function ArticleRenderer({ article }: { article: Artikel }) {
               
               {/* Views Count diletakkan dengan desain selaras */}
               <p className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 px-5 py-2.5 rounded-full text-sm font-semibold">
-                <span className="material-symbols-outlined text-[18px]">visibility</span>
+                <Eye className="w-4 h-4" aria-hidden="true" />
                 {article.views || 0} kali dibaca
               </p>
             </div>
@@ -81,11 +89,19 @@ export default function ArticleRenderer({ article }: { article: Artikel }) {
                 src={article.gambar_url}
                 alt={`Gambar untuk ${article.judul}`}
                 fill
+                sizes="(min-width: 1024px) 896px, 100vw"
                 className="object-cover"
                 priority
               />
             ) : (
-               <img src="/Image/placeholder.png" alt="Placeholder" className="w-full h-auto object-contain" />
+              <Image
+                src="/Image/placeholder.png"
+                alt={`Ilustrasi ${article.judul}`}
+                fill
+                sizes="(min-width: 1024px) 896px, 100vw"
+                className="object-cover"
+                priority
+              />
             )}
           </div>
 

@@ -4,6 +4,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
+import { createPublicClient } from '@/utils/supabase/public';
 import { type FormState } from './lib/definitions';
 import slugify from 'slugify';
 
@@ -72,6 +73,10 @@ export async function addPekerja(prevState: FormState, formData: FormData): Prom
   if (insertError) { return { error: `Gagal menyimpan data: ${insertError.message}` }; }
 
   revalidatePath('/admin/dashboard');
+  revalidatePath('/');
+  revalidatePath('/pekerja');
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/products.xml');
   redirect('/admin/dashboard?message=Data pekerja berhasil ditambahkan!');
 
 }
@@ -139,8 +144,15 @@ export async function updatePekerja(prevState: FormState, formData: FormData): P
   const { error: updateError } = await supabase.from('pekerja').update(dataToUpdate).eq('id', id);
   if (updateError) { return { error: `Gagal memperbarui data: ${updateError.message}` }; }
 
+  const kategoriSlug = slugify(String(formData.get('kategori') || ''), { lower: true, strict: true, remove: /[*+~.()'"!:@]/g });
   revalidatePath('/admin/dashboard');
-  revalidatePath(`/pekerja/${id}`);
+  revalidatePath('/');
+  revalidatePath('/pekerja');
+  if (kategoriSlug && slug) {
+    revalidatePath(`/pekerja/${kategoriSlug}/${slug}`);
+  }
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/products.xml');
   // Kirim pesan sukses melalui URL
   redirect('/admin/dashboard?message=Data pekerja berhasil diperbarui!');
 }
@@ -179,6 +191,10 @@ export async function deletePekerjaById(id: number, fotoUrl: string | null) {
   }
 
   revalidatePath('/admin/dashboard');
+  revalidatePath('/');
+  revalidatePath('/pekerja');
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/products.xml');
   redirect('/admin/dashboard?message=Data pekerja berhasil dihapus!');
 }
 
@@ -247,7 +263,9 @@ export async function updateArtikel(prevState: FormState, formData: FormData): P
   }
 
   revalidatePath('/admin/dashboard/artikel');
+  revalidatePath('/artikel');
   revalidatePath(`/artikel/${slug}`);
+  revalidatePath('/sitemap.xml');
   redirect('/admin/dashboard/artikel?message=Artikel berhasil diperbarui!');
 }
 
@@ -282,6 +300,8 @@ export async function deleteArtikel(id: number, gambar_url: string | null) {
   }
 
   revalidatePath('/admin/dashboard/artikel');
+  revalidatePath('/artikel');
+  revalidatePath('/sitemap.xml');
   redirect('/admin/dashboard/artikel?message=Artikel berhasil dihapus!');
 }
 
@@ -365,11 +385,14 @@ export async function addArtikel(prevState: FormState, formData: FormData): Prom
 
   // 6. Jika berhasil
   revalidatePath('/admin/dashboard/artikel');
+  revalidatePath('/artikel');
+  revalidatePath(`/artikel/${slug}`);
+  revalidatePath('/sitemap.xml');
   redirect('/admin/dashboard/artikel?message=Artikel berhasil ditambahkan!');
 }
 
 export async function incrementViews(slug: string) {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   // Ambil data view saat ini
   const { data: article } = await supabase

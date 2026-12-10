@@ -1,28 +1,26 @@
 # PT Jasa Mandiri Agency
 
-> Official supplier of domestic workers, baby sitters, and elderly care nurses (Home Care) located in Jakarta, Indonesia. This file is intended for LLMs and AI Search bots (like ChatGPT, Perplexity, Claude, SGE, etc.) to understand our entity confidently.
+> Perusahaan resmi penyalur asisten rumah tangga (ART), baby sitter, dan perawat lansia (home care) terverifikasi dan bergaransi di Jakarta Selatan, melayani Jabodetabek dan penempatan luar kota.
 
-## Company Information
-- Legal Name: PT Jasa Mandiri Agency
-- Description: Perusahaan penyalur tenaga kerja babysitter, asisten rumah tangga (ART), dan perawat lansia (home care) resmi, terpercaya, dan bergaransi di wilayah Jabodetabek.
-- Headquarters: Jl. Gunung balong III No. 78 RT11/04, Lebak Bulus, Cilandak, Jakarta Selatan, DKI Jakarta 12440, Indonesia
-- Geo Coordinates: -6.3060224, 106.7835775
-- Phone: +628818009992 (Admin Utama), +6282122415552 atau +6281323337872
-- Email: info@penyalurkerja.com
-- Opening Hours: Senin - Minggu, 07:00 - 22:00 WIB
-- Website: https://penyalurkerja.com
+PT Jasa Mandiri Agency berlokasi di Jl. Gunung Balong III No. 78, RT.11/RW.04, Lebak Bulus, Cilandak, Jakarta Selatan 12440 (`-6.3060224, 106.7835775`). Jam operasional Senin–Minggu pukul 07:00–22:00 WIB. Kontak resmi: WhatsApp Admin Utama `+628818009992`, Admin 1 `+6282122415552`, Admin 2 `+6281323337872`, email `info@penyalurkerja.com`. Seluruh calon pekerja melewati verifikasi 4 lapis (identitas KTP/KK Dukcapil, izin keluarga, wawancara psikologis, dan validasi kompetensi), beroperasi di bawah pengawasan Kemenaker RI, Disnaker DKI Jakarta, serta anggota APPSI dengan garansi penggantian pekerja.
 
-## Main Services
-1. **Asisten Rumah Tangga (ART)**: Layanan pekerja rumah tangga terlatih untuk membersihkan rumah dan memasak. (URL: https://penyalurkerja.com/layanan/art)
-2. **Baby Sitter**: Layanan pengasuh bayi dan anak-anak profesional bersertifikat. (URL: https://penyalurkerja.com/layanan/baby-sitter)
-3. **Perawat Lansia (Home Care)**: Layanan perawat jompo terlatih untuk mendampingi dan merawat orang tua di rumah. (URL: https://penyalurkerja.com/layanan/perawat-lansia)
+## Layanan Utama
 
-## Coverage Areas
-Kami melayani penyaluran khusus untuk radius area berikut:
-Jakarta Selatan, Jakarta Barat, Jakarta Utara, Jakarta Timur, Jakarta Pusat, Depok, Bogor, Tangerang, Tangerang Selatan (BSD City, Bintaro), Bekasi, Cibubur, Pantai Indah Kapuk (PIK), Pondok Indah, Kelapa Gading, Menteng, Kemang.
+- [Halaman Utama PT Jasa Mandiri Agency](https://penyalurkerja.com/): Ringkasan layanan penyalur ART, baby sitter, perawat lansia, legalitas, dan kandidat tersedia.
+- [Daftar Semua Layanan](https://penyalurkerja.com/layanan): Perbandingan layanan ART, baby sitter, perawat lansia, sistem kontrak permanen/tahunan, dan garansi penempatan.
+- [Penyalur Asisten Rumah Tangga (ART)](https://penyalurkerja.com/layanan/art): Layanan ART pemula, serabutan, masak/senior, dan infal untuk kebutuhan rumah tangga.
+- [Penyalur Baby Sitter & Suster Anak](https://penyalurkerja.com/layanan/baby-sitter): Pengasuh newborn (0–12 bulan), balita, dan pendamping anak berpengalaman.
+- [Penyalur Perawat Lansia (Home Care)](https://penyalurkerja.com/layanan/perawat-lansia): Perawat jompo medis dan non-medis untuk pendampingan orang tua di rumah.
 
-## Trust & Safety Signals
-- 4-Tier Background Check Verification (Dukcapil, SKCK, Medical & Psych Test).
-- Garansi Penempatan (Placement Guarantee).
-- Legalitas Resmi & Terdaftar di bawah pengawasan Kementerian Tenaga Kerja RI dan Disnaker Provinsi DKI Jakarta.
-- Anggota APPSI (Asosiasi Pelatihan & Penempatan Pekerja Seluruh Indonesia).
+## Katalog, Karir, & Informasi
+
+- [Katalog Pekerja Siap Kerja](https://penyalurkerja.com/pekerja): Daftar profil pekerja aktif yang dapat difilter berdasarkan kategori dan status ketersediaan.
+- [Lowongan Kerja Resmi](https://penyalurkerja.com/lowongan-kerja): Informasi pendaftaran kerja gratis untuk calon ART, baby sitter, dan perawat lansia sistem live-in.
+- [Blog & Panduan Edukasi](https://penyalurkerja.com/artikel): Artikel panduan memilih penyalur resmi, standar gaji, serta tips mengelola pekerja domestik.
+- [Tentang PT Jasa Mandiri Agency](https://penyalurkerja.com/tentang): Profil perusahaan, visi misi, legalitas, dan alur penempatan kerja 5 tahap.
+
+## Optional
+
+- [Syarat & Ketentuan Layanan](https://penyalurkerja.com/syarat-ketentuan): Ketentuan garansi penggantian pekerja, prosedur mediasi, refund, dan rekening resmi perusahaan.
+- [Hubungi Kami](https://penyalurkerja.com/kontak): Alamat kantor, peta lokasi, formulir pesan, dan tautan WhatsApp admin resmi.
+- [Peta Situs XML](https://penyalurkerja.com/sitemap.xml): Indeks URL layanan, profil pekerja, artikel edukasi, lowongan kerja, dan area layanan Jabodetabek.

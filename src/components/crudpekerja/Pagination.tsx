@@ -45,17 +45,21 @@ export default function Pagination({
   return (
     <div className="flex justify-center items-center mt-12 gap-2 flex-wrap">
       {/* Previous Button */}
-      <Link
-        href={createPageURL(currentPage - 1)}
-        className={`px-4 py-2 border rounded-md text-sm font-medium transition-colors ${
-          currentPage <= 1
-            ? 'pointer-events-none opacity-50 bg-gray-100 text-gray-400'
-            : 'bg-white text-gray-700 hover:bg-gray-50'
-        }`}
-        aria-disabled={currentPage <= 1}
-      >
-        Sebelumnya
-      </Link>
+      {currentPage <= 1 ? (
+        <span
+          aria-disabled="true"
+          className="px-4 py-2 border rounded-md text-sm font-medium opacity-50 bg-gray-100 text-gray-400 cursor-not-allowed"
+        >
+          Sebelumnya
+        </span>
+      ) : (
+        <Link
+          href={createPageURL(currentPage - 1)}
+          className="px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-gray-700 hover:bg-gray-50"
+        >
+          Sebelumnya
+        </Link>
+      )}
 
       {/* Pages (Mobile and Desktop friendly) */}
       <div className="flex gap-1 flex-wrap justify-center">
@@ -99,17 +103,21 @@ export default function Pagination({
       </div>
 
       {/* Next Button */}
-      <Link
-        href={createPageURL(currentPage + 1)}
-        className={`px-4 py-2 border rounded-md text-sm font-medium transition-colors ${
-          currentPage >= totalPages
-            ? 'pointer-events-none opacity-50 bg-gray-100 text-gray-400'
-            : 'bg-white text-slate-700 hover:bg-slate-50'
-        }`}
-        aria-disabled={currentPage >= totalPages}
-      >
-        Selanjutnya
-      </Link>
+      {currentPage >= totalPages ? (
+        <span
+          aria-disabled="true"
+          className="px-4 py-2 border rounded-md text-sm font-medium opacity-50 bg-gray-100 text-gray-400 cursor-not-allowed"
+        >
+          Selanjutnya
+        </span>
+      ) : (
+        <Link
+          href={createPageURL(currentPage + 1)}
+          className="px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-slate-700 hover:bg-slate-50"
+        >
+          Selanjutnya
+        </Link>
+      )}
     </div>
   );
 }

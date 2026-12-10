@@ -1,5 +1,5 @@
 // src/app/artikel/[slug]/page.tsx
-import { createClient } from '@/utils/supabase/server';
+import { createPublicClient } from '@/utils/supabase/public';
 import { notFound } from 'next/navigation';
 import ArticleRenderer from './ArticleRenderer';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
@@ -7,7 +7,19 @@ import Link from 'next/link';
 import type { Metadata, ResolvingMetadata } from 'next';
 import { cache } from 'react';
 
-export const revalidate = 3600; // Revalidate setiap 1 jam
+export const revalidate = 86400; // Revalidate setiap 24 jam (atau on-demand dari admin)
+
+export async function generateStaticParams() {
+  const supabase = createPublicClient();
+  const { data } = await supabase
+    .from('artikel')
+    .select('slug')
+    .eq('kategori', true);
+
+  return (data ?? [])
+    .filter((a) => Boolean(a.slug))
+    .map((a) => ({ slug: a.slug }));
+}
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://penyalurkerja.com';
 
@@ -23,7 +35,7 @@ type Props = {
  * Ini menjamin Supabase hanya dipanggil 1x meskipun dipanggil di metadata & page komponen.
  */
 const getArticle = cache(async (slug: string) => {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: article } = await supabase
     .from('artikel')
     .select('*')
@@ -42,6 +54,16 @@ interface LexicalNode {
   text?: string;
 }
 
+function extractLexicalText(node: LexicalNode): string {
+  if (typeof node.text === 'string' && node.text.trim()) {
+    return node.text;
+  }
+  if (Array.isArray(node.children)) {
+    return node.children.map(extractLexicalText).filter(Boolean).join(' ');
+  }
+  return '';
+}
+
 function generateDescriptionFromContent(content: string | { root: { children: LexicalNode[] } }): string {
   const defaultDescription = 'Baca artikel lengkap seputar tenaga kerja, baby sitter, dan ART terpercaya dari Jasa Mandiri Agency.';
 
@@ -49,20 +71,18 @@ function generateDescriptionFromContent(content: string | { root: { children: Le
     const parsedContent = typeof content === 'string' ? JSON.parse(content) : content;
 
     if (parsedContent?.root?.children) {
-      const firstParagraph = parsedContent.root.children.find(
-        (node: LexicalNode) => node.type === 'paragraph'
-      );
-      if (firstParagraph?.children) {
-        const textContent = firstParagraph.children
-          .filter((child: LexicalNode) => child.type === 'text')
-          .map((child: LexicalNode) => child.text)
-          .join(' ');
+      const paragraphs = parsedContent.root.children
+        .filter((node: LexicalNode) => node.type === 'paragraph' || node.type === 'quote')
+        .map(extractLexicalText)
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
-        if (textContent) {
-          return textContent.length > 155
-            ? textContent.substring(0, 155) + '...'
-            : textContent;
-        }
+      const fullText = paragraphs || extractLexicalText(parsedContent.root).replace(/\s+/g, ' ').trim();
+      if (fullText) {
+        return fullText.length > 155
+          ? fullText.substring(0, 152).trimEnd() + '...'
+          : fullText;
       }
     }
   } catch (_e) {
@@ -122,7 +142,7 @@ export async function generateMetadata(
       card: 'summary_large_image',
       title: article.judul,
       description: description,
-      images: articleImage,
+      images: article.gambar_url ? articleImage : ['/Image/og-banner.jpg'],
     },
 
     robots: {
@@ -162,7 +182,7 @@ export default async function ArtikelDetailPage({ params }: Props) {
     },
     "headline": article.judul,
     "description": description,
-    "image": article.gambar_url ? [article.gambar_url] : [`${siteUrl}/Image/Logo-jm.png`],
+    "image": article.gambar_url ? [article.gambar_url] : [`${siteUrl}/Image/og-banner.jpg`],
     "datePublished": new Date(article.published_at || article.created_at).toISOString(),
     "dateModified": new Date(article.created_at).toISOString(),
     "author": {
@@ -189,7 +209,7 @@ export default async function ArtikelDetailPage({ params }: Props) {
     : [];
 
   return (
-    <main className="container mx-auto p-4 md:p-8 pt-24 mb-24 max-w-7xl font-['Inter']">
+    <div className="container mx-auto p-4 md:p-8 pt-24 mb-24 max-w-7xl font-['Inter']">
       {/* Inject JSON-LD */}
       <script
         type="application/ld+json"
@@ -266,6 +286,6 @@ export default async function ArtikelDetailPage({ params }: Props) {
           })()}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

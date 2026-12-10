@@ -2,11 +2,13 @@
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import KontakContent from '@/app/kontak/KontakContent';
+import { buildPageMetadata } from '@/app/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Hubungi Kami | Jasa Mandiri Agency',
-  description: 'Hubungi Jasa Mandiri Agency via WhatsApp atau kunjungi kantor kami di Jakarta Selatan. Buka setiap hari 07:00 - 22:00.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Hubungi Kami - Alamat & WhatsApp Resmi',
+  description: 'Hubungi Jasa Mandiri Agency via WhatsApp resmi atau kunjungi kantor kami di Lebak Bulus, Jakarta Selatan. Buka setiap hari 07:00 - 22:00 WIB.',
+  path: '/kontak',
+});
 
 interface FAQItem {
   question: string;
@@ -39,7 +41,7 @@ export default function KontakPage() {
   };
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -66,6 +68,6 @@ export default function KontakPage() {
 
         </div>
       </div>
-    </main>
+    </div>
   );
 }

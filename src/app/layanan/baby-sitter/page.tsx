@@ -5,11 +5,13 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import { HeartHandshake, Baby, AlertTriangle, ShieldCheck } from "lucide-react";
+import { buildPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Penyalur Baby Sitter & Suster Anak Bergaransi | Jasa Mandiri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Penyalur Baby Sitter & Suster Anak Bergaransi",
   description:
-    "Bapak/Ibu sedang mencari yayasan penyalur baby sitter yang aman? Jasa Mandiri menghadirkan suster bayi (newborn) & balita tersertifikasi dengan 4 lapis screening.",
+    "Yayasan penyalur baby sitter yang aman dan resmi. Suster bayi (newborn) & balita tersertifikasi dengan 4 lapis screening ketat dan bergaransi.",
+  path: "/layanan/baby-sitter",
   keywords: [
     "penyalur baby sitter",
     "yayasan baby sitter terdekat",
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     "jasa pengasuh bayi jakarta",
     "Jasa Mandiri",
   ],
-};
+});
 
 interface FAQItem {
   question: string;
@@ -96,7 +98,7 @@ export default function BabySitterPage() {
   };
 
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -254,6 +256,6 @@ export default function BabySitterPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

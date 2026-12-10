@@ -5,12 +5,17 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import { CheckCircle, ShieldCheck, Workflow } from 'lucide-react';
 import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/app/lib/seo';
 
 // Metadata SEO untuk halaman Tentang Kami
-export const metadata: Metadata = {
-  title: 'Tentang PT Jasa Mandiri | Yayasan Penyalur ART Resmi',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Tentang Kami - Yayasan Penyalur ART Resmi',
   description:
     'Pelajari visi, misi, dan komitmen PT Jasa Mandiri sebagai yayasan penyalur ART, baby sitter, dan perawat lansia resmi dan terpercaya di Jakarta.',
+  path: '/tentang',
+  ogTitle: 'Tentang PT Jasa Mandiri: Visi, Misi, dan Legalitas',
+  ogDescription:
+    'Kenali PT Jasa Mandiri Agency, yayasan penyalur ART, baby sitter, dan perawat lansia resmi dengan legalitas jelas dan proses seleksi profesional.',
   keywords: [
     'tentang jasa mandiri',
     'yayasan penyalur art resmi',
@@ -18,14 +23,7 @@ export const metadata: Metadata = {
     'penyalur perawat lansia jakarta',
     'legalitas penyalur kerja',
   ],
-  openGraph: {
-    title: 'Tentang PT Jasa Mandiri: Visi, Misi, dan Legalitas',
-    description:
-      'Kenali PT Jasa Mandiri Agency, yayasan penyalur ART, baby sitter, dan perawat lansia resmi dengan legalitas jelas dan proses seleksi profesional.',
-    url: 'https://penyalurkerja.com/tentang',
-    type: 'website',
-  },
-};
+});
 
 export default function TentangPage() {
   const crumbs = [
@@ -62,7 +60,7 @@ export default function TentangPage() {
   };
 
   return (
-    <main>
+    <div>
       {/* Inject FAQ Schema */}
       <script
         type="application/ld+json"
@@ -191,7 +189,7 @@ export default function TentangPage() {
           {/* --- CALL TO ACTION (CTA) BARU --- */}
           <section className="mt-24 bg-emerald-900 rounded-[2.5rem] shadow-2xl p-10 md:p-16 text-white relative overflow-hidden group">
             <div className="absolute top-0 right-0 opacity-10 group-hover:scale-110 transition-transform duration-700 ease-out">
-              <Image src="/Image/Logo-jm.png" width={400} height={400} alt="Latar belakang logo" />
+              <Image src="/Image/Logo-jm.webp" width={400} height={400} alt="Latar belakang logo" loading="lazy" />
             </div>
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/50 to-transparent"></div>
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
@@ -216,6 +214,6 @@ export default function TentangPage() {
 
         </div>
       </div>
-    </main>
+    </div>
   );
 }

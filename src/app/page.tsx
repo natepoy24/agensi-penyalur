@@ -5,6 +5,10 @@ import { ShieldCheck, UserRoundCheck, FileText, Award, LifeBuoy, Building, Star,
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import FeaturedWorkers from '@/components/crudpekerja/FeaturedWorkers';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
+import { createPublicClient } from '@/utils/supabase/public';
+import { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
+
+export const revalidate = 3600;
 
 interface FAQItem {
   question: string;
@@ -35,7 +39,15 @@ const faqData: FAQItem[] = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const supabase = createPublicClient();
+  const { data: initialWorkersData } = await supabase
+    .from('pekerja')
+    .select('*')
+    .eq('status', 'Tersedia')
+    .limit(6);
+  const initialWorkers = (initialWorkersData ?? []) as PekerjaProps[];
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -50,7 +62,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="container mx-auto px-6 py-8 md:py-12">
+    <div className="container mx-auto px-6 py-8 md:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -70,7 +82,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/pekerja"
-              className="mt-8 inline-block bg-emerald-600 text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-emerald-700 transition"
+              className="mt-8 inline-block bg-emerald-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-emerald-800 transition"
             >
               Lihat Daftar Pekerja
             </Link>
@@ -80,7 +92,7 @@ export default function HomePage() {
               src="/Image/hero-image.webp"
               alt="Seorang baby sitter profesional dari Jasa Mandiri sedang mendampingi anak-anak"
               width={1035}
-              height={690}
+              height={578}
               sizes="(min-width: 768px) 50vw, 100vw"
               className="rounded-xl shadow-2xl object-cover h-full w-full max-h-[500px]"
               priority
@@ -96,12 +108,12 @@ export default function HomePage() {
           Yayasan Penyalur Pekerja Rumah Tangga Resmi di Jakarta
         </h2>
         <p className="mt-4 text-gray-600 leading-relaxed">
-          Selamat datang di <strong>Jasa Mandiri</strong>, sebuah
-          <Link href="/tentang" className="text-blue-600 hover:underline font-semibold"> yayasan penyalur pekerja rumah tangga (ART)</Link>
-          terkemuka. Kami juga berperan sebagai
-          <Link href="/layanan" className="text-blue-600 hover:underline font-semibold"> agensi baby sitter profesional </Link>
-          dan penyedia
-          <Link href="/layanan/perawat-lansia" className="text-blue-600 hover:underline font-semibold"> jasa perawat lansia (home care)</Link>
+          Selamat datang di <strong>Jasa Mandiri</strong>, sebuah{" "}
+          <Link href="/tentang" className="text-blue-600 hover:underline font-semibold">yayasan penyalur pekerja rumah tangga (ART)</Link>{" "}
+          terkemuka. Kami juga berperan sebagai{" "}
+          <Link href="/layanan" className="text-blue-600 hover:underline font-semibold">agensi baby sitter profesional</Link>{" "}
+          dan penyedia{" "}
+          <Link href="/layanan/perawat-lansia" className="text-blue-600 hover:underline font-semibold">jasa perawat lansia (home care)</Link>{" "}
           yang andal dan berpengalaman.
         </p>
       </section>
@@ -126,7 +138,7 @@ export default function HomePage() {
       </section>
 
       {/* Kandidat Unggulan */}
-      <FeaturedWorkers />
+      <FeaturedWorkers initialWorkers={initialWorkers} />
 
       {/* --- KEAMANAN & LEGALITAS (E-E-A-T SEO) --- */}
       <section className="mt-20 max-w-5xl mx-auto bg-emerald-50 rounded-2xl p-8 md:p-12 border border-emerald-100">
@@ -234,7 +246,7 @@ export default function HomePage() {
 
         <div className="text-center mt-10">
           <a
-            href="https://share.google/tXEcTqe8e30449VY0" // Ganti dengan link maps asli Anda jika ada
+            href="https://share.google/SNQ9FyR6mSwDb2cYr"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-emerald-600 font-semibold hover:underline hover:text-emerald-800 transition"
@@ -264,7 +276,7 @@ export default function HomePage() {
       {/* Call to Action */}
       <section className="mt-20 bg-emerald-900 rounded-2xl shadow-2xl p-8 md:p-12 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 opacity-10">
-          <Image src="/Image/Logo-jm.png" width={300} height={300} alt="bg latar" loading="lazy" />
+          <Image src="/Image/Logo-jm.webp" width={300} height={300} alt="bg latar" loading="lazy" />
         </div>
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-center md:text-left">
@@ -285,6 +297,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

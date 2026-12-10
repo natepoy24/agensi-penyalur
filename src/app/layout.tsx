@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import { createClient } from '@/utils/supabase/server';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Toaster } from 'react-hot-toast';
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
   
   title: {
     template: '%s | Jasa Mandiri',
-    default: 'Jasa Mandiri Agency - Penyalur ART, Baby Sitter, & Perawat Lansia Terpercaya',
+    default: 'Jasa Mandiri - Penyalur ART, Baby Sitter & Perawat Lansia',
   },
   description: 'Jasa Mandiri Agency adalah perusahaan resmi penyalur tenaga kerja babysitter, asisten rumah tangga, dan perawat lansia bergaransi di Jakarta.',
   keywords: ['penyalur art', 'yayasan baby sitter', 'penyalur baby sitter', 'jasa perawat lansia', 'agen pembantu rumah tangga', 'penyalur pembantu', 'home care jakarta', 'lowongan kerja art'],
@@ -48,10 +47,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/Image/Logo-jm.png', // Next.js akan menggabungkan ini dengan metadataBase
+        url: '/Image/og-banner.jpg', // Next.js akan menggabungkan ini dengan metadataBase
         width: 1200,
         height: 630,
-        alt: 'Jasa Mandiri Agency Logo',
+        alt: 'PT Jasa Mandiri Agency - Penyalur ART, Baby Sitter & Perawat Lansia',
       },
     ],
   },
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Jasa Mandiri Agency - Penyalur Tenaga Kerja',
     description: 'Solusi pencarian ART dan Baby Sitter terpercaya di Jakarta.',
-    images: ['/Image/Logo-jm.png'],
+    images: ['/Image/og-banner.jpg'],
   },
   robots: {
     index: true,
@@ -85,7 +84,7 @@ const orgSchema = {
       "legalName": "Jasa Mandiri Agency",
       "url": "https://penyalurkerja.com",
       "logo": "https://penyalurkerja.com/Image/Logo-jm.png",
-      "image": "https://penyalurkerja.com/Image/banner.webp",
+      "image": "https://penyalurkerja.com/Image/og-banner.jpg",
       "description": "Jasa Mandiri Agency adalah perusahaan resmi penyalur tenaga kerja babysitter, asisten rumah tangga, dan perawat lansia.",
       "foundingDate": "2015",
       "address": {
@@ -96,12 +95,12 @@ const orgSchema = {
         "postalCode": "12440",
         "addressCountry": "ID"
       },
-      "telephone": "+6282122415552",
+      "telephone": "+628818009992",
       "email": "info@penyalurkerja.com",
       "sameAs": [
         "https://www.facebook.com/jasa.mandiri.penyalurkerja",
         "https://www.instagram.com/cvjasamandiri/",
-        "https://wa.me/6282122415552",
+        "https://wa.me/628818009992",
         "https://share.google/SNQ9FyR6mSwDb2cYr"
       ]
     },
@@ -112,7 +111,7 @@ const orgSchema = {
          "@id": "https://penyalurkerja.com/#organization"
       },
       "name": "Jasa Mandiri Agency",
-      "image": "https://penyalurkerja.com/Image/Logo-jm.png",
+      "image": "https://penyalurkerja.com/Image/og-banner.jpg",
       "priceRange": "Rp 2.200.000 - Rp 5.500.000",
       "address": {
         "@type": "PostalAddress",
@@ -127,8 +126,8 @@ const orgSchema = {
         "latitude": -6.3060224,
         "longitude": 106.7835775
       },
-      "telephone": "+6282122415552",
-      "openingHours": "Mo-Su 08:00-20:00",
+      "telephone": "+628818009992",
+      "openingHours": "Mo-Su 07:00-22:00",
       "url": "https://penyalurkerja.com",
       "hasMap": "https://share.google/SNQ9FyR6mSwDb2cYr",
       "sameAs": [
@@ -142,26 +141,16 @@ const orgSchema = {
       "name": "Penyalur Kerja Resmi | Jasa Mandiri Agency",
       "publisher": {
         "@id": "https://penyalurkerja.com/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://penyalurkerja.com/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
       }
     }
   ]
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
   // KITA HAPUS LOGIKA CANONICAL MANUAL DISINI
   // Karena sudah di-handle oleh export metadata di atas dengan lebih aman.
 
@@ -169,7 +158,6 @@ export default async function RootLayout({
     <html lang="id">
       {/* Tambahkan padding-bottom (pb-24) agar konten paling bawah tidak tertutup floating button di mobile */}
       <body className={`${inter.className} pb-24 md:pb-0`}>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
         {/* Schema JSON-LD Global */}
         <script
           type="application/ld+json"
@@ -212,7 +200,7 @@ export default async function RootLayout({
           <NavigationLoader />
           <NotificationHandler />
         </Suspense>
-        <Header user={user} />
+        <Header />
         
         <main className="min-h-screen">
             {children}
@@ -220,7 +208,7 @@ export default async function RootLayout({
         
         <FloatingWhatsApp phoneNumber="628818009992" />
         <Footer />
-        <SpeedInsights />
+        <SpeedInsights sampleRate={0.2} />
       </body>
     </html>
   );

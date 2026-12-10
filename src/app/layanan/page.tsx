@@ -5,12 +5,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import FaqAccordion from '@/components/layout/FaqAccordion';
+import { buildPageMetadata } from "@/app/lib/seo";
 
 // ✅ Metadata untuk SEO
-export const metadata: Metadata = {
-  title: "Layanan | Jasa Mandiri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Layanan Penyalur ART, Baby Sitter & Lansia",
   description:
-    "Jasa Mandiri menyediakan layanan penyalur ART, baby sitter, dan perawat lansia profesional untuk wilayah Jabodetabek dan luar kota. Terlatih, terpercaya, dan bergaransi.",
+    "Layanan penyalur ART, baby sitter, dan perawat lansia profesional untuk Jabodetabek dan luar kota. Terlatih, terpercaya, dan bergaransi.",
+  path: "/layanan",
   keywords: [
     "penyalur art",
     "yayasan baby sitter",
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     "yayasan jasa mandiri",
     "layanan baby sitter jakarta",
   ],
-};
+});
 
 interface FAQItem {
   question: string;
@@ -135,7 +137,7 @@ export default function LayananPage() {
   };
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -204,7 +206,7 @@ export default function LayananPage() {
 
                   <div className="mt-6 pt-6 border-t border-slate-100 bg-slate-50 -mx-8 px-8 pb-8 -mb-8">
                     <h4 className="font-bold text-slate-700 text-sm uppercase tracking-wider mt-4">
-                      Estimasi Gaji Tahun 2025
+                      Estimasi Gaji Tahun 2026
                     </h4>
                     <p className="text-slate-800 text-xl font-black mt-2">
                       {service.salary}
@@ -349,6 +351,6 @@ export default function LayananPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

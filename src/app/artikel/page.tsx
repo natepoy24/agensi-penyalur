@@ -1,20 +1,20 @@
 // src/app/artikel/page.tsx
-import { createClient } from "@/utils/supabase/server";
+import { createPublicClient } from "@/utils/supabase/public";
 import Link from "next/link";
 import { Metadata } from "next";
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import FaqAccordion from '@/components/layout/FaqAccordion';
+import { Eye, FileText } from "lucide-react";
+import { buildPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog & Pusat Edukasi: Panduan ART & Baby Sitter | Jasa Mandiri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Blog & Panduan ART, Baby Sitter & Lansia",
   description: "Temukan tips pengasuhan anak, panduan asisten rumah tangga (ART), dan edukasi cara tepat mengelola pekerja domestik. Dibawakan langsung oleh ahlinya.",
-  alternates: {
-    canonical: "https://penyalurkerja.com/artikel",
-  }
-};
+  path: "/artikel",
+});
 
-// Memastikan data artikel selalu segar
-export const revalidate = 60; 
+// Memastikan data artikel tetap segar tanpa membebani ISR/Function setiap menit
+export const revalidate = 3600; 
 
 interface FAQItem {
   question: string;
@@ -33,7 +33,7 @@ const faqData: FAQItem[] = [
 ];
 
 export default async function ArtikelDaftarPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   // Hanya ambil artikel yang sudah ter-publish (kategori = true)
   const { data: articles } = await supabase
@@ -65,7 +65,7 @@ export default async function ArtikelDaftarPage() {
   };
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -113,19 +113,23 @@ export default async function ArtikelDaftarPage() {
                   : [];
 
                 return (
-                  <Link href={`/artikel/${article.slug}`} key={article.id} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                  <Link href={`/artikel/${article.slug}`} prefetch={false} key={article.id} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
                     
                     {/* Image Thumbnail */}
                     <div className="w-full aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                      <img 
-                        src={article.gambar_url || "/Image/placeholder.png"} 
-                        alt={article.judul} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                      <img
+                        src={article.gambar_url || "/Image/placeholder.png"}
+                        alt={article.judul}
+                        width={640}
+                        height={480}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       
                       {/* Badge Views di atas gambar */}
                       <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm border border-white/50">
-                        <span className="material-symbols-outlined text-[14px] text-emerald-600">visibility</span>
+                        <Eye className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
                         <span className="text-xs font-bold text-slate-800">{article.views || 0}</span>
                       </div>
                     </div>
@@ -162,7 +166,7 @@ export default async function ArtikelDaftarPage() {
             </div>
           ) : (
             <div className="text-center py-24 bg-slate-50 rounded-[2.5rem] border border-dashed border-slate-200 mb-24 max-w-4xl mx-auto">
-              <span className="material-symbols-outlined text-6xl text-slate-300 mb-4 block">article</span>
+              <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" aria-hidden="true" />
               <h3 className="text-2xl font-bold text-slate-800 mb-2">Belum ada artikel publik</h3>
               <p className="text-slate-500 font-light">Artikel yang diterbitkan akan muncul di sini.</p>
             </div>
@@ -175,6 +179,6 @@ export default async function ArtikelDaftarPage() {
 
         </div>
       </div>
-    </main>
+    </div>
   );
 }

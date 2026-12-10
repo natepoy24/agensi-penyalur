@@ -75,6 +75,7 @@ export default function Footer() {
               <Link
                 key={link.path}
                 href={link.path}
+                prefetch={link.path === '/pekerja' ? false : undefined}
                 className="group flex items-center gap-2 hover:text-emerald-400 transition-colors"
               >
                 <span className="w-0 h-0.5 bg-emerald-500 transition-all duration-300 group-hover:w-3"></span>
@@ -161,6 +162,7 @@ export default function Footer() {
               <Link
                 key={area.slug}
                 href={`/area/${area.slug}`}
+                prefetch={false}
                 className="text-xs bg-slate-800/50 hover:bg-emerald-600 hover:text-white text-slate-400 px-3 py-1.5 rounded-full transition-all duration-300 border border-slate-700/50 hover:border-emerald-500 shadow-sm hover:shadow-emerald-500/20"
               >
                 {area.name}
@@ -177,7 +179,7 @@ export default function Footer() {
           <p>&copy; {currentYear} PT Jasa Mandiri Agency. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/syarat-ketentuan" className="hover:text-emerald-400 transition-colors">Syarat & Ketentuan</Link>
-            <Link href="/sitemap.xml" className="hover:text-emerald-400 transition-colors">Sitemap</Link>
+            <Link href="/sitemap.xml" prefetch={false} className="hover:text-emerald-400 transition-colors">Sitemap</Link>
           </div>
         </div>
       </div>

@@ -61,7 +61,8 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
       {/*  Link ke halaman detail */}
       <Link
         href={`/pekerja/${kategoriSlug}/${worker.slug}`}
-        className="block w-[cal(100%-3rem)] mx-6 mb-6 text-center rounded-full bg-blue-600 text-white font-semibold py-3 px-4 hover:shadow-lg transition-transform hover:-translate-y-0.5"
+        prefetch={false}
+        className="block w-[calc(100%-3rem)] mx-6 mb-6 mt-auto text-center rounded-full bg-blue-600 text-white font-semibold py-3 px-4 hover:shadow-lg transition-transform hover:-translate-y-0.5"
       >
         Lihat Detail
       </Link>
@@ -70,13 +71,23 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
 };
 
 // ✅ Komponen utama daftar pekerja unggulan
-export default function FeaturedWorkers() {
-  const [workers, setWorkers] = useState<PekerjaProps[]>([]);
+export default function FeaturedWorkers({
+  initialWorkers = [],
+}: {
+  initialWorkers?: PekerjaProps[];
+}) {
+  const [workers, setWorkers] = useState<PekerjaProps[]>(initialWorkers);
   const [filter, setFilter] = useState('Semua');
-  const supabase = createClient();
 
   useEffect(() => {
+    if (filter === 'Semua' && initialWorkers.length > 0) {
+      setWorkers(initialWorkers);
+      return;
+    }
+
+    let cancelled = false;
     const fetchWorkers = async () => {
+      const supabase = createClient();
       let query = supabase
         .from('pekerja')
         .select('*')
@@ -88,11 +99,14 @@ export default function FeaturedWorkers() {
       }
 
       const { data } = await query;
-      if (data) setWorkers(data);
+      if (!cancelled && data) setWorkers(data);
     };
 
     fetchWorkers();
-  }, [filter, supabase]); // ✅ Tambahkan supabase agar warning hilang
+    return () => {
+      cancelled = true;
+    };
+  }, [filter, initialWorkers]);
 
   const filters = ['Semua', 'Baby Sitter', 'Perawat Lansia', 'Asisten Rumah Tangga'];
 
@@ -105,7 +119,7 @@ export default function FeaturedWorkers() {
     <section className="mt-20">
       <div className="text-center">
         <h3 className="text-3xl font-bold text-gray-800">Kandidat Unggulan Kami</h3>
-        <p className="mt-2 text-lg text-gray-500">Pilih kategori untuk melihat kandidat terbaik.</p>
+        <p className="mt-2 text-lg text-slate-700">Pilih kategori untuk melihat kandidat terbaik.</p>
       </div>
 
       {/* ✅ Tombol Filter */}
@@ -123,7 +137,7 @@ export default function FeaturedWorkers() {
       </div>
 
       {/* ✅ Swiper Slider */}
-      <div className="relative">
+      <div className="relative px-2 sm:px-6">
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           spaceBetween={20}
@@ -145,7 +159,9 @@ export default function FeaturedWorkers() {
               <div className="cursor-pointer bg-white rounded-xl shadow-lg w-full flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-gray-300 hover:border-blue-500 hover:bg-blue-50 h-full">
                 <ArrowRightCircle className="h-12 w-12 text-blue-500" />
                 <h3 className="mt-4 text-xl font-semibold">
-                  Lihat Semua {filter === 'Asisten Rumah Tangga' ? 'ART' : filter}
+                  {filter === 'Semua'
+                    ? 'Lihat Semua Pekerja'
+                    : `Lihat Semua ${filter === 'Asisten Rumah Tangga' ? 'ART' : filter}`}
                 </h3>
               </div>
             </Link>

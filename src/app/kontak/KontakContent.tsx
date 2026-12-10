@@ -125,7 +125,7 @@ export default function KontakContent() {
               <textarea id="message" name="message" rows={5} required value={formData.message} onChange={handleChange} className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 text-slate-900 transition-all font-medium resize-none" placeholder="Bagaimana kami bisa membantu Anda?"></textarea>
             </div>
             <div className="pt-2">
-              <button type="submit" className="w-full py-4 px-6 bg-emerald-600 text-white font-bold rounded-2xl hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/20 transition-all duration-300 flex items-center justify-center gap-2">
+              <button type="submit" className="w-full py-4 px-6 bg-emerald-700 text-white font-bold rounded-2xl hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-600/20 transition-all duration-300 flex items-center justify-center gap-2">
                 <Send className="w-5 h-5" />
                 Kirim Pesan
               </button>

@@ -4,15 +4,19 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import { CheckCircle, User, Briefcase, BookOpen, Heart, Soup, Home, Phone, MapPin, Target, ArrowRight, DollarSign } from "lucide-react";
-import { createClient } from "@/utils/supabase/server";
+import { createPublicClient } from "@/utils/supabase/public";
 import { generateSchema } from "@/app/lib/schemaGenerator";
 import { LowonganKerja } from "@/app/lib/definitions";
+import { buildPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Lowongan Kerja ART, Babysitter, Perawat Lansia | PT Jasa Mandiri Agency",
-  description: "Bergabunglah dengan PT Jasa Mandiri Agency. Lowongan kerja Asisten Rumah Tangga (ART), Babysitter, dan Perawat Lansia Live-In menginap. Gaji bersih, fasilitas lengkap, pendaftaran gratis.",
+export const revalidate = 3600;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Lowongan Kerja ART, Babysitter & Perawat",
+  description: "Lowongan kerja ART, Babysitter, dan Perawat Lansia Live-In resmi di Jakarta. Gaji bersih, fasilitas lengkap, tempat tinggal gratis.",
+  path: "/lowongan-kerja",
   keywords: ["lowongan kerja art", "loker babysitter", "lowongan perawat lansia", "kerja prt", "lowongan kerja penyalur resmi", "loker live in jakarta"],
-};
+});
 
 interface FAQItem {
   question: string;
@@ -125,7 +129,7 @@ const DEFAULT_JOBS: LowonganKerja[] = [
 ];
 
 export default async function LowonganKerjaPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: dbJobs } = await supabase
     .from('lowongan_kerja')
     .select('*')
@@ -140,7 +144,7 @@ export default async function LowonganKerjaPage() {
   ]);
 
   return (
-    <main>
+    <div>
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -156,13 +160,13 @@ export default async function LowonganKerjaPage() {
 
       <div className="pt-16 pb-24 px-4 md:px-8">
         <div className="container mx-auto max-w-7xl">
-          <Breadcrumbs 
+          <Breadcrumbs
             crumbs={[
               { name: 'Beranda', path: '/' },
               { name: 'Lowongan Kerja', path: '/lowongan-kerja' },
             ]}
           />
-          
+
           {/* Header Hero */}
           <div className="text-center mt-12 mb-16">
             <span className="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-sm font-semibold mb-4">
@@ -186,7 +190,7 @@ export default async function LowonganKerjaPage() {
               {jobsList.map((job) => {
                 const isClosed = job.status === 'Tutup';
                 return (
-                  <div 
+                  <div
                     key={job.id || job.slug}
                     className={`bg-white rounded-3xl p-8 border ${isClosed ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group`}
                   >
@@ -223,7 +227,7 @@ export default async function LowonganKerjaPage() {
                     </div>
 
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                      <Link 
+                      <Link
                         href={`/lowongan-kerja/${job.slug}`}
                         className="text-blue-600 font-bold text-sm inline-flex items-center group-hover:translate-x-1 transition-transform"
                       >
@@ -249,7 +253,7 @@ export default async function LowonganKerjaPage() {
                   <p className="text-slate-500 font-medium">Persyaratan Umum Pendaftaran</p>
                 </div>
               </div>
-              
+
               <ul className="space-y-4 text-slate-700 font-medium">
                 <li className="flex items-start bg-slate-50 p-4 rounded-2xl border border-slate-100">
                   <User className="w-6 h-6 mr-4 text-blue-500 shrink-0" />
@@ -310,15 +314,15 @@ export default async function LowonganKerjaPage() {
                       <div>
                         <p className="font-bold text-lg mb-2">Hubungi WhatsApp Resmi PT Jasa Mandiri Agency:</p>
                         <div className="flex flex-col gap-2">
-                          <a 
-                            href="https://wa.me/628818009992?text=Halo%20Admin%20PT%20Jasa%20Mandiri,%20saya%20ingin%20melamar%20lowongan%20kerja." 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
+                          <a
+                            href="https://wa.me/628818009992?text=Halo%20Admin%20PT%20Jasa%20Mandiri,%20saya%20ingin%20melamar%20lowongan%20kerja."
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="text-white hover:text-emerald-400 text-lg font-bold transition-colors underline"
                           >
                             0881-800-9992 (Admin Utama - Klik untuk Chat WA)
                           </a>
-                          <a href="https://wa.me/628119119996" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0811-911-9996</a>
+                          <a href="https://wa.me/628119119996" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0881-800-9992</a>
                           <a href="https://wa.me/6282122415552" className="text-slate-300 hover:text-emerald-400 text-base font-medium transition-colors">0821-2241-5552</a>
                         </div>
                       </div>
@@ -338,11 +342,11 @@ export default async function LowonganKerjaPage() {
 
           {/* FAQ Section */}
           <div className="max-w-4xl mx-auto">
-             <FaqAccordion faqData={faqData} />
+            <FaqAccordion faqData={faqData} />
           </div>
 
         </div>
       </div>
-    </main>
+    </div>
   );
 }

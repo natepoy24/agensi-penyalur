@@ -1,6 +1,8 @@
 // src/app/products.xml/route.ts
-import { createClient } from '@/utils/supabase/server';
+import { createPublicClient } from '@/utils/supabase/public';
 import slugify from 'slugify';
+
+export const revalidate = 3600;
 
 /**
  * Helper untuk membersihkan teks agar aman untuk XML.
@@ -41,7 +43,7 @@ function getGoogleCategory(kategori: string): string {
 }
 
 export async function GET() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   // LOGIKA STATUS: Ambil HANYA data pekerja yang statusnya 'Tersedia'
   const { data: workers } = await supabase
@@ -108,7 +110,7 @@ export async function GET() {
   return new Response(xmlHeader + xmlItems + xmlFooter, {
     headers: {
       'Content-Type': 'application/xml',
-      'Cache-Control': 's-maxage=3600, stale-while-revalidate',
+      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
     },
   });
 }

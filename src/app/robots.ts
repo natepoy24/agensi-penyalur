@@ -9,7 +9,6 @@
         disallow: [
             "/admin/",
             "/api/",
-            "/_next/",
             "/private/",
         ],
         },

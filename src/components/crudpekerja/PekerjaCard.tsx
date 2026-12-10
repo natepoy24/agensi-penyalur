@@ -165,7 +165,8 @@ export default function PekerjaCard({ pekerja }: { pekerja: PekerjaProps }) {
         <div className="mt-8">
           <Link
             href={`/pekerja/${kategoriSlug}/${pekerja.slug}`}
-            className="block w-full text-center rounded-xl bg-emerald-600 text-white font-bold py-3.5 px-4 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/20 transition-all duration-300"
+            prefetch={false}
+            className="block w-full text-center rounded-xl bg-emerald-700 text-white font-bold py-3.5 px-4 hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-600/20 transition-all duration-300"
           >
             Lihat Detail
           </Link>

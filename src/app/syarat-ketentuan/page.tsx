@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import { ShieldCheck, CreditCard, RefreshCw } from 'lucide-react';
+import { buildPageMetadata } from '@/app/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Syarat & Ketentuan Layanan | Jasa Mandiri Agency',
-  description: 'Kebijakan garansi penggantian pekerja, prosedur pembayaran, dan syarat ketentuan penggunaan jasa penyalur Jasa Mandiri Agency.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Syarat & Ketentuan Layanan & Garansi',
+  description: 'Kebijakan garansi penggantian pekerja, prosedur pembayaran resmi, dan syarat ketentuan penggunaan jasa penyalur Jasa Mandiri Agency.',
+  path: '/syarat-ketentuan',
+});
 
 export default function SyaratKetentuanPage() {
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20 px-4">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-4xl">
         <Breadcrumbs 
           crumbs={[
@@ -82,6 +84,6 @@ export default function SyaratKetentuanPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

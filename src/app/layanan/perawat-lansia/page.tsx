@@ -5,11 +5,13 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import { HeartHandshake, Stethoscope, CheckCircle, ShieldCheck } from "lucide-react";
+import { buildPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Penyalur Perawat Lansia Profesional & Terpercaya | Jasa Mandiri Agency",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Penyalur Perawat Lansia Profesional Home Care",
   description:
-    "Layanan penyalur perawat lansia (home care) profesional dari Jasa Mandiri Agency. Memberikan perawatan penuh kasih, sabar, dan terpercaya untuk orang tua Anda di rumah.",
+    "Layanan penyalur perawat lansia (home care) profesional dari Jasa Mandiri Agency. Perawatan penuh kasih, sabar, dan terpercaya untuk orang tua Anda.",
+  path: "/layanan/perawat-lansia",
   keywords: [
     "penyalur perawat lansia",
     "jasa perawat lansia jakarta",
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
     "Jasa Mandiri Agency",
     "penyalur kerja domestik",
   ],
-};
+});
 
 interface FAQItem {
   question: string;
@@ -97,7 +99,7 @@ export default function PerawatLansiaPage() {
   };
 
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -230,6 +232,6 @@ export default function PerawatLansiaPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

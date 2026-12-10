@@ -1,16 +1,30 @@
 // src/app/pekerja/[kategori]/[slug]/page.tsx
-import { User, Users, Briefcase, MapPin, Sparkles, Wallet, Bike, Dog, Heart, BookOpen, Utensils, Languages, XCircle } from 'lucide-react';
-import { createClient } from '@/utils/supabase/server';
-import { redirect } from 'next/navigation';
+import { User, Users, Briefcase, MapPin, Sparkles, Wallet, Bike, Dog, Heart, BookOpen, Utensils, Languages, XCircle, GraduationCap, Ruler, Weight } from 'lucide-react';
+import { createPublicClient } from '@/utils/supabase/public';
+import { notFound } from 'next/navigation';
 import { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
 import ImageLightbox from '@/components/crudpekerja/ImageLightbox';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import slugify from 'slugify';
 import type { Metadata } from 'next';
 
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const supabase = createPublicClient();
+  const { data } = await supabase.from('pekerja').select('kategori, slug');
+
+  return (data ?? [])
+    .filter((p) => Boolean(p.kategori) && Boolean(p.slug))
+    .map((p) => ({
+      kategori: slugify(p.kategori, { lower: true, strict: true }),
+      slug: p.slug,
+    }));
+}
+
 // Fungsi untuk fetch data
 async function getPekerja(slug: string) {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   // Menggunakan .maybeSingle() agar tidak error "Cannot coerce..." jika data ganda/kosong
   // Tapi idealnya slug harus unik.
   const { data, error } = await supabase
@@ -40,10 +54,10 @@ export async function generateMetadata(
   const pekerja = await getPekerja(slug);
 
   if (!pekerja) {
-    return { title: 'Pekerja Tidak Ditemukan' };
+    notFound();
   }
 
-  const title = `Profil ${pekerja.nama} - ${pekerja.kategori} Asal ${pekerja.lokasi} | Jasa Mandiri Agency`;
+  const title = `${pekerja.nama} - ${pekerja.kategori} (${pekerja.lokasi})`;
   const description = `Lihat profil lengkap ${pekerja.nama}, ${pekerja.kategori} berpengalaman ${pekerja.pengalaman} tahun asal ${pekerja.lokasi}. Gaji Rp ${pekerja.gaji?.toLocaleString('id-ID')}. Status: ${pekerja.status}.`;
 
   const kategoriSlug = slugify(pekerja.kategori, { lower: true, strict: true });
@@ -78,7 +92,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
   const pekerja = await getPekerja(slug);
 
   if (!pekerja) {
-    redirect('/pekerja');
+    notFound();
   }
 
   const kategoriSlug = slugify(pekerja.kategori, { lower: true, strict: true });
@@ -139,7 +153,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
   const kekuranganList = pekerja.kekurangan?.split(',').map((item: string) => item.trim()).filter((item: string) => item);
 
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
 
@@ -201,7 +215,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
                 {pekerja.agama && <div className="flex items-center gap-3"><BookOpen /><span>Agama: <strong>{pekerja.agama}</strong></span></div>}
                 {/* Pendidikan */}
                 <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-slate-600 text-[28px]">menu_book</span>
+                  <GraduationCap className="w-7 h-7 text-slate-600 shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-slate-600 text-lg">
                     Pendidikan: <span className="font-bold text-slate-800">{pekerja.pendidikan_terakhir || '-'}</span>
                   </p>
@@ -209,7 +223,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
 
                 {/* Tinggi Badan */}
                 <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-slate-600 text-[28px]">height</span>
+                  <Ruler className="w-7 h-7 text-slate-600 shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-slate-600 text-lg">
                     Tinggi Badan: <span className="font-bold text-slate-800">{pekerja.tinggi_badan ? `${pekerja.tinggi_badan} cm` : '-'}</span>
                   </p>
@@ -217,7 +231,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
 
                 {/* Berat Badan */}
                 <div className="flex items-start gap-4">
-                  <span className="material-symbols-outlined text-slate-600 text-[28px]">weight</span>
+                  <Weight className="w-7 h-7 text-slate-600 shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-slate-600 text-lg">
                     Berat Badan: <span className="font-bold text-slate-800">{pekerja.berat_badan ? `${pekerja.berat_badan} kg` : '-'}</span>
                   </p>
@@ -275,7 +289,7 @@ export default async function PekerjaDetailPage({ params }: Props) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block px-8 py-3 bg-emerald-600 text-white font-semibold rounded-md hover:bg-emerald-700 transition-colors"
+                  className="inline-block px-8 py-3 bg-emerald-700 text-white font-semibold rounded-md hover:bg-emerald-800 transition-colors"
                 >
                   Jadwalkan Wawancara
                 </a>
@@ -284,6 +298,6 @@ export default async function PekerjaDetailPage({ params }: Props) {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

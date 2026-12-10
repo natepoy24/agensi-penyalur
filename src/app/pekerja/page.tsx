@@ -1,13 +1,15 @@
 // src/app/pekerja/page.tsx
 import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/app/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Stok Pekerja Ready (ART, Baby Sitter, Lansia) | Jasa Mandiri',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Stok Pekerja Ready (ART, Baby Sitter, Lansia)',
   description: 'Lihat daftar pekerja rumah tangga, baby sitter, dan perawat lansia yang siap kerja hari ini. Foto lengkap, identitas jelas, dan bergaransi.',
-};
+  path: '/pekerja',
+});
 
 import PekerjaCard, { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
-import { createClient } from '@/utils/supabase/server';
+import { createPublicClient } from '@/utils/supabase/public';
 import FilterControls from '@/components/crudpekerja/FilterControls';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import FaqAccordion from '@/components/layout/FaqAccordion';
@@ -46,7 +48,7 @@ export default async function PekerjaPage(
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   let daftarPekerja: PekerjaProps[] = [];
 
   let query = supabase.from('pekerja').select('*', { count: 'exact' });
@@ -87,7 +89,7 @@ export default async function PekerjaPage(
   };
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -146,6 +148,6 @@ export default async function PekerjaPage(
 
         </div>
       </div>
-    </main>
+    </div>
   );
 }

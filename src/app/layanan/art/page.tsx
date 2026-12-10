@@ -5,10 +5,12 @@ import type { Metadata } from "next";
 import { Users, ShieldCheck, Sparkles, AlertTriangle } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import FaqAccordion from '@/components/layout/FaqAccordion';
+import { buildPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Penyalur Pembantu (ART) Berpengalaman | Jasa Mandiri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Penyalur Pembantu (ART) Resmi & Bergaransi",
   description: "Capek dengan urusan rumah yang tak pernah beres? Cari agen penyalur ART (Asisten Rumah Tangga) terdekat yang legal dan bergaransi di sini.",
+  path: "/layanan/art",
   keywords: [
     "penyalur art",
     "yayasan art jakarta",
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     "yayasan prt resmi",
     "cari pembantu jabodetabek"
   ],
-};
+});
 
 interface FAQItem {
   question: string;
@@ -96,7 +98,7 @@ export default function LayananARTPage() {
   };
 
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       
@@ -218,7 +220,7 @@ export default function LayananARTPage() {
               ))}
             </div>
             <div className="mt-12 pt-10 border-t border-slate-200 text-center relative z-10">
-              <p className="text-slate-600 mb-4 font-medium text-lg">Patokan standar Upah Minimum Pembantu di Teritori Perkotaan (2025/2026):</p>
+              <p className="text-slate-600 mb-4 font-medium text-lg">Patokan standar Upah Minimum Pembantu di Teritori Perkotaan (2026):</p>
               <div className="inline-block bg-slate-900 text-white px-8 py-4 rounded-full text-xl font-black tracking-wide shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:scale-105 transition-transform duration-300">
                 Rp 2.500.000 - Rp 3.500.000 <span className="text-slate-400 font-medium text-lg">/ bulan*</span>
               </div>
@@ -251,6 +253,6 @@ export default function LayananARTPage() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

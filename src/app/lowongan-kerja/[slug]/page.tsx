@@ -4,9 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { CheckCircle, MapPin, DollarSign, Briefcase, Phone, AlertCircle, ArrowLeft, ShieldCheck, HeartHandshake } from "lucide-react";
-import { createClient } from "@/utils/supabase/server";
+import { createPublicClient } from "@/utils/supabase/public";
 import { generateSchema } from "@/app/lib/schemaGenerator";
 import { LowonganKerja } from "@/app/lib/definitions";
+import { buildPageMetadata } from "@/app/lib/seo";
+
+export const revalidate = 86400;
 
 interface PageProps {
   params: Promise<{
@@ -104,8 +107,16 @@ const DEFAULT_JOBS: Record<string, LowonganKerja> = {
   }
 };
 
+export async function generateStaticParams() {
+  const supabase = createPublicClient();
+  const { data } = await supabase.from('lowongan_kerja').select('slug');
+  const dbSlugs = (data ?? []).map((j) => j.slug).filter(Boolean);
+  const allSlugs = Array.from(new Set([...Object.keys(DEFAULT_JOBS), ...dbSlugs]));
+  return allSlugs.map((slug) => ({ slug }));
+}
+
 async function getJobData(slug: string): Promise<LowonganKerja | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: job } = await supabase
     .from('lowongan_kerja')
     .select('*')
@@ -130,11 +141,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!job) {
     notFound();
   }
-  return {
-    title: `${job.judul} | PT Jasa Mandiri Agency`,
-    description: job.deskripsi.substring(0, 160),
+  return buildPageMetadata({
+    title: job.judul,
+    description: job.deskripsi.length > 155 ? job.deskripsi.substring(0, 152).trimEnd() + '...' : job.deskripsi,
+    path: `/lowongan-kerja/${slug}`,
     keywords: [job.kategori.toLowerCase(), "lowongan kerja live in", "penyalur resmi art", "loker babysitter", "loker perawat lansia"],
-  };
+  });
 }
 
 export default async function LowonganDetailPage({ params }: PageProps) {
@@ -173,7 +185,7 @@ export default async function LowonganDetailPage({ params }: PageProps) {
   const waUrl = `https://wa.me/628818009992?text=${waText}`;
 
   return (
-    <main className="pt-16 pb-24 px-4 md:px-8">
+    <div className="pt-16 pb-24 px-4 md:px-8">
       {jobSchema && (
         <script
           type="application/ld+json"
@@ -278,7 +290,7 @@ export default async function LowonganDetailPage({ params }: PageProps) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3"
+              className="px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3"
             >
               <Phone className="w-6 h-6" />
               Lamar Posisi Ini via WhatsApp (0881-800-9992)
@@ -365,6 +377,6 @@ export default async function LowonganDetailPage({ params }: PageProps) {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -132,7 +132,7 @@ export default function ImageCropModal({ upImg, onClose, onComplete }: ImageCrop
         if (!finalBlob) return;
         const file = new File([finalBlob], "processed-image.webp", { type: "image/webp" });
         resolve(file);
-      }, "image/webp", 0.9);
+      }, "image/webp", 0.8);
     });
   }
 
