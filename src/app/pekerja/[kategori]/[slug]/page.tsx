@@ -6,10 +6,11 @@ import { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
 import ImageLightbox from '@/components/crudpekerja/ImageLightbox';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import slugify from 'slugify';
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const supabase = createPublicClient();
@@ -23,11 +24,9 @@ export async function generateStaticParams() {
     }));
 }
 
-// Fungsi untuk fetch data
-async function getPekerja(slug: string) {
+// Fungsi fetch data dibungkus React cache agar generateMetadata & Page hanya memanggil Supabase 1x
+const getPekerja = cache(async (slug: string) => {
   const supabase = createPublicClient();
-  // Menggunakan .maybeSingle() agar tidak error "Cannot coerce..." jika data ganda/kosong
-  // Tapi idealnya slug harus unik.
   const { data, error } = await supabase
     .from('pekerja')
     .select('*')
@@ -39,7 +38,7 @@ async function getPekerja(slug: string) {
     return null;
   }
   return data as PekerjaProps | null;
-}
+});
 
 // 🔥 PERBAIKAN 1: Tipe params sekarang adalah Promise
 type Props = {

@@ -1,4 +1,5 @@
 // src/app/page.tsx
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShieldCheck, UserRoundCheck, FileText, Award, LifeBuoy, Building, Star, MapPin, BookOpen, ArrowRight } from 'lucide-react';
@@ -7,8 +8,24 @@ import FeaturedWorkers from '@/components/crudpekerja/FeaturedWorkers';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import { createPublicClient } from '@/utils/supabase/public';
 import { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
+import { buildPageMetadata } from '@/app/lib/seo';
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: 'Jasa Mandiri - Penyalur ART, Baby Sitter & Perawat Lansia',
+    description:
+      'Jasa Mandiri Agency adalah perusahaan resmi penyalur tenaga kerja babysitter, asisten rumah tangga, dan perawat lansia bergaransi di Jakarta.',
+    path: '/',
+    ogTitle: 'Jasa Mandiri Agency - Penyalur ART & Baby Sitter Resmi',
+    ogDescription:
+      'Yayasan penyalur resmi, terpercaya, dan bergaransi di Jakarta. Tersedia pekerja siap kerja.',
+  }),
+  title: {
+    absolute: 'Jasa Mandiri - Penyalur ART, Baby Sitter & Perawat Lansia',
+  },
+};
 
 interface FAQItem {
   question: string;

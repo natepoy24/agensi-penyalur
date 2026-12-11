@@ -155,7 +155,7 @@ export default function FeaturedWorkers({
           ))}
           {/* ✅ Slide terakhir: tombol "Lihat Semua" */}
           <SwiperSlide className="p-2 h-auto flex">
-            <Link href={viewAllUrl} className="w-full">
+            <Link href={viewAllUrl} prefetch={false} className="w-full">
               <div className="cursor-pointer bg-white rounded-xl shadow-lg w-full flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-gray-300 hover:border-blue-500 hover:bg-blue-50 h-full">
                 <ArrowRightCircle className="h-12 w-12 text-blue-500" />
                 <h3 className="mt-4 text-xl font-semibold">

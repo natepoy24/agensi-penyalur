@@ -98,6 +98,7 @@ export default function Header() {
               <Link
                 key={link.path}
                 href={link.path}
+                prefetch={false}
                 className="relative py-2 text-slate-600 hover:text-emerald-600 transition-colors whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-emerald-600 after:transition-all after:duration-300"
               >
                 {link.name}
@@ -109,7 +110,7 @@ export default function Header() {
           <div className="hidden lg:flex flex-row items-center gap-4 shrink-0">
             {user ? (
               <>
-                <Link href="/admin/dashboard" className="text-[15px] font-semibold text-emerald-600 hover:text-emerald-700 transition-colors whitespace-nowrap">
+                <Link href="/admin/dashboard" prefetch={false} className="text-[15px] font-semibold text-emerald-600 hover:text-emerald-700 transition-colors whitespace-nowrap">
                   Dasbor
                 </Link>
                 <div className="hover:scale-105 transition-transform">
@@ -117,7 +118,7 @@ export default function Header() {
                 </div>
               </>
             ) : (
-              <Link href="/admin/login" className="px-5 py-2.5 text-[15px] font-semibold bg-emerald-700 text-white rounded-full hover:bg-emerald-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap">
+              <Link href="/admin/login" prefetch={false} className="px-5 py-2.5 text-[15px] font-semibold bg-emerald-700 text-white rounded-full hover:bg-emerald-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap">
                 Login Admin
               </Link>
             )}
@@ -164,6 +165,7 @@ export default function Header() {
             <Link
               key={link.path}
               href={link.path}
+              prefetch={false}
               onClick={closeMenu}
               className="py-3 px-4 rounded-xl hover:bg-emerald-50 hover:text-emerald-600 transition-colors"
             >
@@ -176,6 +178,7 @@ export default function Header() {
               <>
                 <Link
                   href="/admin/dashboard"
+                  prefetch={false}
                   className="w-full text-center px-6 py-3 border-2 border-emerald-600 text-emerald-600 font-semibold rounded-xl hover:bg-emerald-50 transition-colors"
                   onClick={closeMenu}
                 >
@@ -188,6 +191,7 @@ export default function Header() {
             ) : (
               <Link
                 href="/admin/login"
+                prefetch={false}
                 className="w-full text-center px-6 py-3 bg-emerald-700 text-white font-semibold rounded-xl hover:bg-emerald-800 hover:shadow-lg transition-all"
                 onClick={closeMenu}
               >

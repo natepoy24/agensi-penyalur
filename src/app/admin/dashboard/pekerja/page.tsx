@@ -207,12 +207,12 @@ export default function DaftarPekerjaPage() {
                                             <td className="px-6 py-4">
                                                 <div className="flex justify-end gap-2">
                                                     {/* Tombol Edit */}
-                                                    <Link href={`/admin/dashboard/edit/${worker.id}`} className="p-2 hover:bg-emerald-50 text-emerald-600 rounded-lg transition-colors" title="Edit Profil">
+                                                    <Link href={`/admin/dashboard/edit/${worker.id}`} prefetch={false} className="p-2 hover:bg-emerald-50 text-emerald-600 rounded-lg transition-colors" title="Edit Profil">
                                                         <span className="material-symbols-outlined text-xl">edit</span>
                                                     </Link>
 
                                                     {/* Tombol Lihat Detail Publik */}
-                                                    <Link href={`/pekerja/${catSlug}/${worker.slug}`} target="_blank" className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors" title="Lihat Tampilan Publik">
+                                                    <Link href={`/pekerja/${catSlug}/${worker.slug}`} prefetch={false} target="_blank" className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors" title="Lihat Tampilan Publik">
                                                         <span className="material-symbols-outlined text-xl">visibility</span>
                                                     </Link>
 

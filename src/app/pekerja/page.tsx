@@ -1,6 +1,12 @@
 // src/app/pekerja/page.tsx
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/app/lib/seo';
+import { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
+import { createPublicClient } from '@/utils/supabase/public';
+import PekerjaCatalogClient, { PekerjaGridShell } from '@/components/crudpekerja/PekerjaCatalogClient';
+import Breadcrumbs from '@/components/layout/Breadcrumbs';
+import FaqAccordion from '@/components/layout/FaqAccordion';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Stok Pekerja Ready (ART, Baby Sitter, Lansia)',
@@ -8,14 +14,8 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/pekerja',
 });
 
-import PekerjaCard, { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
-import { createPublicClient } from '@/utils/supabase/public';
-import FilterControls from '@/components/crudpekerja/FilterControls';
-import Breadcrumbs from '@/components/layout/Breadcrumbs';
-import FaqAccordion from '@/components/layout/FaqAccordion';
-import Pagination from '@/components/crudpekerja/Pagination';
-
-export const dynamic = 'force-dynamic';
+// Cache statis via ISR 24 jam (diperbarui instan lewat revalidatePath('/pekerja') saat admin mengubah data)
+export const revalidate = 86400;
 
 interface FAQItem {
   question: string;
@@ -33,50 +33,19 @@ const faqData: FAQItem[] = [
   },
 ];
 
-export default async function PekerjaPage(
-  props: {
-    searchParams: Promise<{ [key: string]: string | undefined }>;
-  }
-) {
-  const searchParams = await props.searchParams;
-  // Ekstrak semua nilai dari 'searchParams' SEBELUM await pertama
-  const kategori = searchParams.kategori;
-  const status = searchParams.status;
-  const search = searchParams.search;
-  const page = searchParams.page ? parseInt(searchParams.page) : 1;
-  const limit = 8;
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-
+export default async function PekerjaPage() {
   const supabase = createPublicClient();
-  let daftarPekerja: PekerjaProps[] = [];
-
-  let query = supabase
+  const { data, error } = await supabase
     .from('pekerja')
-    .select('id, nama, slug, kategori, status, fotoUrl, pengalaman, lokasi, gaji, suku', { count: 'exact' });
-
-  // Gunakan variabel yang sudah diekstrak
-  if (kategori) {
-    query = query.eq('kategori', kategori);
-  }
-  if (status) {
-    query = query.eq('status', status);
-  }
-  if (search) {
-    query = query.ilike('nama', `%${search}%`);
-  }
-
-  const { data, error, count } = await query.order('created_at', { ascending: false }).range(from, to);
+    .select('id, nama, slug, kategori, status, fotoUrl, pengalaman, lokasi, gaji, suku')
+    .order('created_at', { ascending: false });
 
   if (error) {
     console.error('Error fetching pekerja:', error);
-  } else if (data) {
-    daftarPekerja = data as PekerjaProps[];
   }
 
-  const totalPages = count ? Math.ceil(count / limit) : 0;
+  const daftarPekerja = (data ?? []) as PekerjaProps[];
 
-  // Buat skema FAQ secara manual
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -113,44 +82,21 @@ export default async function PekerjaPage(
               Temukan partner terpercaya untuk membantu kebutuhan keluarga Anda hari ini.
             </p>
           </div>
-          
-          <div className="mb-12 bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
-             <FilterControls />
-          </div>
 
-          <section aria-labelledby="daftar-pekerja-heading">
-            <h2 id="daftar-pekerja-heading" className="sr-only">Daftar Kandidat Pekerja</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {daftarPekerja.length > 0 ? (
-              daftarPekerja.map((pekerja, index) => (
-                <PekerjaCard key={pekerja.id} pekerja={pekerja} priority={index === 0} />
-              ))
-            ) : (
-              <div className="col-span-full py-20 text-center">
-                <div className="inline-block p-6 bg-slate-50 rounded-full mb-4">
-                  <svg className="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-2">Pekerja Tidak Ditemukan</h3>
-                <p className="text-slate-600">
-                  Tidak ada pekerja yang cocok dengan kriteria filter Anda saat ini.<br/>
-                  Silakan ubah filter untuk menemukan pekerja lain.
-                </p>
+          <Suspense
+            fallback={
+              <div className="space-y-12">
+                <div className="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 h-24" />
+                <PekerjaGridShell workers={daftarPekerja.slice(0, 8)} />
               </div>
-            )}
-            </div>
-          </section>
+            }
+          >
+            <PekerjaCatalogClient workers={daftarPekerja} />
+          </Suspense>
 
-          {totalPages > 1 && (
-            <div className="mt-16">
-              <Pagination currentPage={page} totalPages={totalPages} />
-            </div>
-          )}
-
-          {/* FAQ Section */}
           <div className="mt-24 max-w-4xl mx-auto">
-             <FaqAccordion faqData={faqData} />
+            <FaqAccordion faqData={faqData} />
           </div>
-
         </div>
       </div>
     </div>

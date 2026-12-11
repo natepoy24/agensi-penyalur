@@ -2,7 +2,7 @@
 import { createPublicClient } from '@/utils/supabase/public';
 import slugify from 'slugify';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 /**
  * Helper untuk membersihkan teks agar aman untuk XML.
@@ -48,7 +48,7 @@ export async function GET() {
   // LOGIKA STATUS: Ambil HANYA data pekerja yang statusnya 'Tersedia'
   const { data: workers } = await supabase
     .from('pekerja')
-    .select('*')
+    .select('id, nama, slug, kategori, lokasi, agama, status_perkawinan, pendidikan_terakhir, tinggi_badan, berat_badan, pengalaman, gaji, keterampilan, fotoUrl, umur')
     .eq('status', 'Tersedia');
 
   const xmlHeader = `<?xml version="1.0" encoding="UTF-8"?>
@@ -110,7 +110,7 @@ export async function GET() {
   return new Response(xmlHeader + xmlItems + xmlFooter, {
     headers: {
       'Content-Type': 'application/xml',
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
     },
   });
 }

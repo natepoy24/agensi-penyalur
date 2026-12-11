@@ -1,39 +1,32 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  buildPageHref: (pageNumber: number) => string;
+  onPageChange: (pageNumber: number) => void;
+}
 
 export default function Pagination({
   currentPage,
   totalPages,
-}: {
-  currentPage: number;
-  totalPages: number;
-}) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const createPageURL = (pageNumber: number | string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('page', pageNumber.toString());
-    return `${pathname}?${params.toString()}`;
-  };
-
+  buildPageHref,
+  onPageChange,
+}: PaginationProps) {
   if (totalPages <= 1) return null;
 
-  // Logic to show a limited number of page links, e.g., max 5 pages visible around current page
   const getVisiblePages = () => {
     let start = Math.max(1, currentPage - 2);
     let end = Math.min(totalPages, currentPage + 2);
-    
+
     if (currentPage <= 3) {
       end = Math.min(totalPages, 5);
     }
     if (currentPage >= totalPages - 2) {
       start = Math.max(1, totalPages - 4);
     }
-    
-    const pages = [];
+
+    const pages: number[] = [];
     for (let i = start; i <= end; i++) {
       pages.push(i);
     }
@@ -42,81 +35,94 @@ export default function Pagination({
 
   const visiblePages = getVisiblePages();
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, pageNumber: number) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onPageChange(pageNumber);
+  };
+
   return (
     <div className="flex justify-center items-center mt-12 gap-2 flex-wrap">
-      {/* Previous Button */}
       {currentPage <= 1 ? (
         <span
           aria-disabled="true"
-          className="px-4 py-2 border rounded-md text-sm font-medium opacity-50 bg-gray-100 text-gray-400 cursor-not-allowed"
+          className="px-4 py-2 border rounded-md text-sm font-medium opacity-50 bg-gray-100 text-gray-500 cursor-not-allowed"
         >
           Sebelumnya
         </span>
       ) : (
-        <Link
-          href={createPageURL(currentPage - 1)}
-          className="px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-gray-700 hover:bg-gray-50"
+        <a
+          href={buildPageHref(currentPage - 1)}
+          onClick={(e) => handleClick(e, currentPage - 1)}
+          className="px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-slate-700 hover:bg-slate-50"
         >
           Sebelumnya
-        </Link>
+        </a>
       )}
 
-      {/* Pages (Mobile and Desktop friendly) */}
       <div className="flex gap-1 flex-wrap justify-center">
         {visiblePages[0] > 1 && (
           <>
-            <Link
-              href={createPageURL(1)}
-              className="px-3 md:px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-gray-700 hover:bg-gray-50"
+            <a
+              href={buildPageHref(1)}
+              onClick={(e) => handleClick(e, 1)}
+              className="px-3 md:px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-slate-700 hover:bg-slate-50"
             >
               1
-            </Link>
-            {visiblePages[0] > 2 && <span className="px-2 py-2 text-gray-500">...</span>}
+            </a>
+            {visiblePages[0] > 2 && <span className="px-2 py-2 text-slate-500">...</span>}
           </>
         )}
 
         {visiblePages.map((page) => (
-          <Link
+          <a
             key={page}
-            href={createPageURL(page)}
+            href={buildPageHref(page)}
+            onClick={(e) => handleClick(e, page)}
+            aria-current={currentPage === page ? 'page' : undefined}
             className={`px-3 md:px-4 py-2 border rounded-md text-sm font-medium transition-colors ${
               currentPage === page
-                ? 'bg-blue-600 border-blue-600 text-white'
+                ? 'bg-emerald-700 border-emerald-700 text-white'
                 : 'bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
             {page}
-          </Link>
+          </a>
         ))}
 
         {visiblePages[visiblePages.length - 1] < totalPages && (
           <>
-            {visiblePages[visiblePages.length - 1] < totalPages - 1 && <span className="px-2 py-2 text-gray-500">...</span>}
-            <Link
-              href={createPageURL(totalPages)}
+            {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
+              <span className="px-2 py-2 text-slate-500">...</span>
+            )}
+            <a
+              href={buildPageHref(totalPages)}
+              onClick={(e) => handleClick(e, totalPages)}
               className="px-3 md:px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-slate-700 hover:bg-slate-50"
             >
               {totalPages}
-            </Link>
+            </a>
           </>
         )}
       </div>
 
-      {/* Next Button */}
       {currentPage >= totalPages ? (
         <span
           aria-disabled="true"
-          className="px-4 py-2 border rounded-md text-sm font-medium opacity-50 bg-gray-100 text-gray-400 cursor-not-allowed"
+          className="px-4 py-2 border rounded-md text-sm font-medium opacity-50 bg-gray-100 text-gray-500 cursor-not-allowed"
         >
           Selanjutnya
         </span>
       ) : (
-        <Link
-          href={createPageURL(currentPage + 1)}
+        <a
+          href={buildPageHref(currentPage + 1)}
+          onClick={(e) => handleClick(e, currentPage + 1)}
           className="px-4 py-2 border rounded-md text-sm font-medium transition-colors bg-white text-slate-700 hover:bg-slate-50"
         >
           Selanjutnya
-        </Link>
+        </a>
       )}
     </div>
   );

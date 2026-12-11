@@ -8,18 +8,23 @@ export const revalidate = 0; // Agar data dashboard selalu up-to-date
 export default async function DashboardOverview() {
   const supabase = await createClient();
 
-  // 1. Hitung Metrik Dashboard
-  const { count: totalPekerja } = await supabase.from('pekerja').select('*', { count: 'exact', head: true });
-  const { count: totalArtikel } = await supabase.from('artikel').select('*', { count: 'exact', head: true });
-  const { count: totalTersedia } = await supabase.from('pekerja').select('*', { count: 'exact', head: true }).eq('status', 'Tersedia');
-
-  // 2. Ambil List Pekerja (Hanya yang Tersedia, Limit 5 Terbaru)
-  const { data: workers } = await supabase
-    .from('pekerja')
-    .select('id, nama, fotoUrl, kategori, lokasi, pengalaman')
-    .eq('status', 'Tersedia')
-    .order('created_at', { ascending: false })
-    .limit(5);
+  // Jalankan seluruh query dashboard secara paralel
+  const [
+    { count: totalPekerja },
+    { count: totalArtikel },
+    { count: totalTersedia },
+    { data: workers },
+  ] = await Promise.all([
+    supabase.from('pekerja').select('*', { count: 'exact', head: true }),
+    supabase.from('artikel').select('*', { count: 'exact', head: true }),
+    supabase.from('pekerja').select('*', { count: 'exact', head: true }).eq('status', 'Tersedia'),
+    supabase
+      .from('pekerja')
+      .select('id, nama, fotoUrl, kategori, lokasi, pengalaman')
+      .eq('status', 'Tersedia')
+      .order('created_at', { ascending: false })
+      .limit(5),
+  ]);
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -73,7 +78,7 @@ export default async function DashboardOverview() {
           <div className="relative z-10">
             <h4 className="text-xl font-bold font-['Inter'] mb-2">Butuh Pekerja Baru?</h4>
             <p className="text-emerald-50 opacity-90 max-w-xs mb-6 text-sm">Pastikan profil pekerja selalu di-update untuk Katalog WhatsApp Business dan Website Anda.</p>
-            <Link href="/admin/dashboard/tambah" className="inline-flex bg-white text-emerald-700 px-6 py-3 rounded-xl font-bold items-center gap-2 hover:shadow-lg active:scale-95 transition-all">
+            <Link href="/admin/dashboard/tambah" prefetch={false} className="inline-flex bg-white text-emerald-700 px-6 py-3 rounded-xl font-bold items-center gap-2 hover:shadow-lg active:scale-95 transition-all">
               <span className="material-symbols-outlined">person_add</span>
               Tambah Pekerja Baru
             </Link>
@@ -95,7 +100,7 @@ export default async function DashboardOverview() {
               </div>
               <div className="w-10 h-10 rounded-full border-2 border-white bg-slate-50"></div>
             </div>
-            <Link href="/admin/dashboard/artikel" className="text-emerald-600 font-bold text-sm flex items-center gap-1 hover:underline">
+            <Link href="/admin/dashboard/artikel" prefetch={false} className="text-emerald-600 font-bold text-sm flex items-center gap-1 hover:underline">
               Ke Panel Artikel
               <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
             </Link>
@@ -141,7 +146,7 @@ export default async function DashboardOverview() {
                     <p className="text-sm font-bold text-slate-800">{worker.pengalaman} Tahun</p>
                   </div>
                   {/* Action Buttons: Edit & Delete */}
-                  <Link href={`/admin/dashboard/edit/${worker.id}`} className="bg-slate-100 text-emerald-600 p-2.5 rounded-xl transition-all hover:bg-emerald-600 hover:text-white" title="Edit Pekerja">
+                  <Link href={`/admin/dashboard/edit/${worker.id}`} prefetch={false} className="bg-slate-100 text-emerald-600 p-2.5 rounded-xl transition-all hover:bg-emerald-600 hover:text-white" title="Edit Pekerja">
                     <span className="material-symbols-outlined text-[20px]">edit</span>
                   </Link>
                   <div className="transition-all">
@@ -160,7 +165,7 @@ export default async function DashboardOverview() {
 
         {workers && workers.length > 0 && (
           <div className="mt-8 flex justify-center border-t border-slate-100 pt-8">
-            <Link href="/pekerja" className="flex items-center gap-2 text-emerald-600 font-bold py-2.5 px-6 rounded-full border-2 border-emerald-100 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all">
+            <Link href="/pekerja" prefetch={false} className="flex items-center gap-2 text-emerald-600 font-bold py-2.5 px-6 rounded-full border-2 border-emerald-100 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all">
               <span>Lihat Lebih Banyak</span>
               <span className="material-symbols-outlined">arrow_forward</span>
             </Link>

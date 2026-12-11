@@ -61,6 +61,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     const legacySlugRedirects: Array<[string, string]> = [
+      ['/index', '/'],
+      ['/index.html', '/'],
       ['/area/pik-1', '/area/pik'],
       ['/area/pik-2', '/area/pik'],
       ['/area/pik-avenue', '/area/pik'],

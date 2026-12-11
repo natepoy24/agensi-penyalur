@@ -197,12 +197,12 @@ export default async function ArtikelDashboardPage() {
                         <div className="flex justify-end gap-2">
                           {/* Tombol Lihat Publik (Hanya jika Publish) */}
                           {article.kategori && (
-                            <Link href={`/artikel/${article.slug}`} target="_blank" className="w-9 h-9 flex items-center justify-center rounded-full text-blue-600 hover:bg-blue-50 transition-colors" title="Lihat di Web">
+                            <Link href={`/artikel/${article.slug}`} prefetch={false} target="_blank" className="w-9 h-9 flex items-center justify-center rounded-full text-blue-600 hover:bg-blue-50 transition-colors" title="Lihat di Web">
                               <span className="material-symbols-outlined text-[18px]">open_in_new</span>
                             </Link>
                           )}
 
-                          <Link href={`/admin/dashboard/artikel/edit/${article.slug}`} className="w-9 h-9 flex items-center justify-center rounded-full text-emerald-600 hover:bg-emerald-50 transition-colors" title="Edit Artikel">
+                          <Link href={`/admin/dashboard/artikel/edit/${article.slug}`} prefetch={false} className="w-9 h-9 flex items-center justify-center rounded-full text-emerald-600 hover:bg-emerald-50 transition-colors" title="Edit Artikel">
                             <span className="material-symbols-outlined text-[18px]">edit</span>
                           </Link>
 

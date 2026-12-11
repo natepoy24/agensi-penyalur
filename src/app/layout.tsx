@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   description: 'Jasa Mandiri Agency adalah perusahaan resmi penyalur tenaga kerja babysitter, asisten rumah tangga, dan perawat lansia bergaransi di Jakarta.',
   keywords: ['penyalur art', 'yayasan baby sitter', 'penyalur baby sitter', 'jasa perawat lansia', 'agen pembantu rumah tangga', 'penyalur pembantu', 'home care jakarta', 'lowongan kerja art'],
   
-  // SOLUSI GHOST DOMAIN: Canonical Hardcoded
+  // Canonical root eksplisit agar Next.js tidak menghasilkan /index
   alternates: {
-    canonical: './', // Ini otomatis mengarah ke https://penyalurkerja.com/halaman-terkait
+    canonical: '/',
   },
 
   openGraph: {
@@ -73,20 +73,32 @@ export const metadata: Metadata = {
   },
 };
 
-// Schema Global (Sudah dimodifikasi agar connect ke Maps & Product)
+// Daftar entitas resmi lintas platform untuk two-way entity verification
+const ENTITY_SAME_AS = [
+  "https://www.pekerjarumahtangga.com",
+  "https://www.facebook.com/jasa.mandiri.penyalurkerja",
+  "https://www.instagram.com/cvjasamandiri/",
+  "https://www.tiktok.com/@baby.sitterku",
+  "https://wa.me/628818009992",
+  "https://maps.app.goo.gl/z5f5F93TwLPZJA7n7",
+  "https://share.google/SNQ9FyR6mSwDb2cYr",
+];
+
+// Schema Global (Sudah dimodifikasi agar connect ke Maps, sister domain & Product)
 const orgSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
       "@id": "https://penyalurkerja.com/#organization", // KTP untuk dipanggil Schema Product
-      "name": "Jasa Mandiri Agency",
-      "legalName": "Jasa Mandiri Agency",
+      "name": "PT Jasa Mandiri Agency",
+      "legalName": "PT Jasa Mandiri Agency",
+      "alternateName": ["Jasa Mandiri Agency", "PenyalurKerja.com", "PekerjaRumahTangga.com"],
       "url": "https://penyalurkerja.com",
       "logo": "https://penyalurkerja.com/Image/Logo-jm.png",
       "image": "https://penyalurkerja.com/Image/og-banner.jpg",
-      "description": "Jasa Mandiri Agency adalah perusahaan resmi penyalur tenaga kerja babysitter, asisten rumah tangga, dan perawat lansia.",
-      "foundingDate": "2015",
+      "description": "PT Jasa Mandiri Agency adalah perusahaan resmi penyalur tenaga kerja babysitter, asisten rumah tangga, dan perawat lansia sejak tahun 2010.",
+      "foundingDate": "2010",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Jl. Gunung Balong III No. 78, RT.11/RW.04, Lebak Bulus, Cilandak",
@@ -97,12 +109,38 @@ const orgSchema = {
       },
       "telephone": "+628818009992",
       "email": "info@penyalurkerja.com",
-      "sameAs": [
-        "https://www.facebook.com/jasa.mandiri.penyalurkerja",
-        "https://www.instagram.com/cvjasamandiri/",
-        "https://wa.me/628818009992",
-        "https://share.google/SNQ9FyR6mSwDb2cYr"
-      ]
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+628818009992",
+          "contactType": "customer service",
+          "areaServed": "ID",
+          "availableLanguage": "Indonesian"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+6285111399962",
+          "contactType": "customer support",
+          "email": "info@pekerjarumahtangga.com",
+          "areaServed": "ID",
+          "availableLanguage": "Indonesian"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+6282122415552",
+          "contactType": "customer service",
+          "areaServed": "ID",
+          "availableLanguage": "Indonesian"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+6281323337872",
+          "contactType": "customer service",
+          "areaServed": "ID",
+          "availableLanguage": "Indonesian"
+        }
+      ],
+      "sameAs": ENTITY_SAME_AS
     },
     {
       "@type": "EmploymentAgency",
@@ -110,7 +148,7 @@ const orgSchema = {
       "parentOrganization": {
          "@id": "https://penyalurkerja.com/#organization"
       },
-      "name": "Jasa Mandiri Agency",
+      "name": "PT Jasa Mandiri Agency",
       "image": "https://penyalurkerja.com/Image/og-banner.jpg",
       "priceRange": "Rp 2.200.000 - Rp 5.500.000",
       "address": {
@@ -127,18 +165,17 @@ const orgSchema = {
         "longitude": 106.7835775
       },
       "telephone": "+628818009992",
+      "email": "info@penyalurkerja.com",
       "openingHours": "Mo-Su 07:00-22:00",
       "url": "https://penyalurkerja.com",
-      "hasMap": "https://share.google/SNQ9FyR6mSwDb2cYr",
-      "sameAs": [
-         "https://share.google/SNQ9FyR6mSwDb2cYr"
-      ]
+      "hasMap": "https://maps.app.goo.gl/z5f5F93TwLPZJA7n7",
+      "sameAs": ENTITY_SAME_AS
     },
     {
       "@type": "WebSite",
       "@id": "https://penyalurkerja.com/#website",
       "url": "https://penyalurkerja.com",
-      "name": "Penyalur Kerja Resmi | Jasa Mandiri Agency",
+      "name": "Penyalur Kerja Resmi | PT Jasa Mandiri Agency",
       "publisher": {
         "@id": "https://penyalurkerja.com/#organization"
       }
