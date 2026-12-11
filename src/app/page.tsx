@@ -1,7 +1,7 @@
 // src/app/page.tsx
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, UserRoundCheck, FileText, Award, LifeBuoy, Building, Star, MapPin } from 'lucide-react';
+import { ShieldCheck, UserRoundCheck, FileText, Award, LifeBuoy, Building, Star, MapPin, BookOpen, ArrowRight } from 'lucide-react';
 import FaqAccordion from '@/components/layout/FaqAccordion';
 import FeaturedWorkers from '@/components/crudpekerja/FeaturedWorkers';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
@@ -41,11 +41,19 @@ const faqData: FAQItem[] = [
 
 export default async function HomePage() {
   const supabase = createPublicClient();
-  const { data: initialWorkersData } = await supabase
-    .from('pekerja')
-    .select('*')
-    .eq('status', 'Tersedia')
-    .limit(6);
+  const [{ data: initialWorkersData }, { data: latestArticles }] = await Promise.all([
+    supabase
+      .from('pekerja')
+      .select('*')
+      .eq('status', 'Tersedia')
+      .limit(6),
+    supabase
+      .from('artikel')
+      .select('id, judul, slug, gambar_url, published_at, tags')
+      .eq('kategori', true)
+      .order('published_at', { ascending: false })
+      .limit(3),
+  ]);
   const initialWorkers = (initialWorkersData ?? []) as PekerjaProps[];
 
   const faqSchema = {
@@ -255,6 +263,74 @@ export default async function HomePage() {
           </a>
         </div>
       </section>
+
+      {/* Panduan & Artikel Terbaru (Internal Linking SEO) */}
+      {latestArticles && latestArticles.length > 0 && (
+        <section className="mt-20" aria-labelledby="home-artikel-heading">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
+                <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                Pusat Edukasi
+              </span>
+              <h2 id="home-artikel-heading" className="text-3xl font-bold text-slate-900">
+                Panduan &amp; Artikel Terbaru
+              </h2>
+              <p className="text-slate-600 mt-2 max-w-2xl">
+                Tips memilih penyalur resmi, panduan hak pekerja rumah tangga, dan info pengasuhan anak serta lansia.
+              </p>
+            </div>
+            <Link
+              href="/artikel"
+              prefetch={false}
+              className="inline-flex items-center gap-2 text-emerald-800 font-bold hover:text-emerald-950 transition-colors shrink-0"
+            >
+              Lihat Semua Artikel <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {latestArticles.map((art) => (
+              <Link
+                key={art.id}
+                href={`/artikel/${art.slug}`}
+                prefetch={false}
+                className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={art.gambar_url || '/Image/placeholder.png'}
+                    alt={art.judul}
+                    width={640}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">
+                    {art.published_at
+                      ? new Date(art.published_at).toLocaleDateString('id-ID', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })
+                      : 'Panduan Resmi'}
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900 leading-snug group-hover:text-emerald-800 transition-colors line-clamp-2 mb-3">
+                    {art.judul}
+                  </h3>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-emerald-800">
+                    Baca Selengkapnya <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FAQ */}
       <section id="faq" className="mt-20">

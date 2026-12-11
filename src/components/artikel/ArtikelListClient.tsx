@@ -14,7 +14,7 @@ export interface ArtikelCardItem {
   tags?: string | null;
 }
 
-const ITEMS_PER_PAGE = 9;
+const ITEMS_PER_PAGE = 18;
 
 export default function ArtikelListClient({ articles }: { articles: ArtikelCardItem[] }) {
   const [currentPage, setCurrentPage] = useState(1);

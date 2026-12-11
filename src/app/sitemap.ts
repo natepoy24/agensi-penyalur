@@ -6,6 +6,8 @@ import { TARGET_AREA_KEYS } from './area/[kota]/areaData';
 
 const STATIC_LAST_MODIFIED = new Date('2026-12-11T00:00:00Z');
 
+export const revalidate = 3600;
+
 const DEFAULT_LOWONGAN_SLUGS = [
   'lowongan-baby-sitter-live-in-jakarta',
   'lowongan-asisten-rumah-tangga-live-in-jakarta',
@@ -37,18 +39,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 2. Ambil data artikel (Dinamis dari DB)
   const { data: artikel, error: artikelError } = await supabase
     .from('artikel')
-    .select('slug, created_at')
-    .eq('kategori', true);
+    .select('slug, published_at, created_at')
+    .eq('kategori', true)
+    .order('published_at', { ascending: false });
 
   let artikelUrls: MetadataRoute.Sitemap = [];
   if (!artikelError && artikel) {
     artikelUrls = artikel.map((a) => ({
       url: `${baseUrl}/artikel/${a.slug}`,
-      lastModified: new Date(a.created_at ?? STATIC_LAST_MODIFIED),
+      lastModified: new Date(a.published_at || a.created_at || STATIC_LAST_MODIFIED),
       changeFrequency: 'weekly',
       priority: 0.7,
     }));
   }
+  const latestArticleModified =
+    artikelUrls.length > 0 && artikelUrls[0].lastModified
+      ? new Date(artikelUrls[0].lastModified)
+      : STATIC_LAST_MODIFIED;
 
   // 3. Ambil data lowongan_kerja (Mendukung lowongan 'Buka' & 'Tutup' untuk perayapan Google)
   const { data: lowongan, error: lowonganError } = await supabase
@@ -90,7 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/tentang`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/layanan`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/pekerja`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${baseUrl}/artikel`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/artikel`, lastModified: latestArticleModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/kontak`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${baseUrl}/layanan/art`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/layanan/baby-sitter`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },

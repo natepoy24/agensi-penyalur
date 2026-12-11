@@ -40,9 +40,71 @@ const getArticle = cache(async (slug: string) => {
     .from('artikel')
     .select('*')
     .eq('slug', slug)
+    .eq('kategori', true)
     .single();
 
   return article;
+});
+
+function getArticleTimestamps(createdAt?: string | null, publishedAt?: string | null) {
+  const stamps = [createdAt, publishedAt]
+    .filter((v): v is string => Boolean(v))
+    .map((v) => new Date(v).getTime())
+    .filter((ms) => !Number.isNaN(ms));
+
+  if (stamps.length === 0) {
+    const nowIso = new Date().toISOString();
+    return { publishedIso: nowIso, modifiedIso: nowIso };
+  }
+
+  return {
+    publishedIso: new Date(Math.min(...stamps)).toISOString(),
+    modifiedIso: new Date(Math.max(...stamps)).toISOString(),
+  };
+}
+
+interface RelatedArticleItem {
+  id: number;
+  judul: string;
+  slug: string;
+  gambar_url?: string | null;
+  published_at?: string | null;
+  tags?: string | null;
+}
+
+const getRelatedArticles = cache(async (currentSlug: string, currentTags?: string | null): Promise<RelatedArticleItem[]> => {
+  const supabase = createPublicClient();
+  const { data } = await supabase
+    .from('artikel')
+    .select('id, judul, slug, gambar_url, published_at, tags')
+    .eq('kategori', true)
+    .neq('slug', currentSlug)
+    .order('published_at', { ascending: false })
+    .limit(15);
+
+  const candidates = (data ?? []) as RelatedArticleItem[];
+  if (candidates.length <= 3) return candidates;
+
+  const targetTags = new Set(
+    (currentTags || '')
+      .split(',')
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean)
+  );
+
+  if (targetTags.size === 0) {
+    return candidates.slice(0, 3);
+  }
+
+  return [...candidates]
+    .sort((a, b) => {
+      const aTags = (a.tags || '').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+      const bTags = (b.tags || '').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+      const aScore = aTags.filter((t) => targetTags.has(t)).length;
+      const bScore = bTags.filter((t) => targetTags.has(t)).length;
+      return bScore - aScore;
+    })
+    .slice(0, 3);
 });
 
 /**
@@ -107,6 +169,7 @@ export async function generateMetadata(
 
   const description = generateDescriptionFromContent(article.konten);
   const pageUrl = `${siteUrl}/artikel/${slug}`;
+  const { publishedIso, modifiedIso } = getArticleTimestamps(article.created_at, article.published_at);
 
   // Ambil gambar sebelumnya (jika ada) atau gunakan gambar artikel
   const previousImages = (await parent).openGraph?.images || [];
@@ -132,8 +195,8 @@ export async function generateMetadata(
       siteName: 'PenyalurKerja.com',
       locale: 'id_ID',
       type: 'article',
-      publishedTime: article.published_at || article.created_at,
-      modifiedTime: article.created_at,
+      publishedTime: publishedIso,
+      modifiedTime: modifiedIso,
       authors: ['Jasa Mandiri Agency'],
       images: articleImage.length > 0 ? articleImage : previousImages,
     },
@@ -171,6 +234,8 @@ export default async function ArtikelDetailPage({ params }: Props) {
   }
 
   const description = generateDescriptionFromContent(article.konten);
+  const { publishedIso, modifiedIso } = getArticleTimestamps(article.created_at, article.published_at);
+  const relatedArticles = await getRelatedArticles(article.slug, article.tags);
 
   // Schema JSON-LD (BlogPosting)
   const jsonLd = {
@@ -183,15 +248,19 @@ export default async function ArtikelDetailPage({ params }: Props) {
     "headline": article.judul,
     "description": description,
     "image": article.gambar_url ? [article.gambar_url] : [`${siteUrl}/Image/og-banner.jpg`],
-    "datePublished": new Date(article.published_at || article.created_at).toISOString(),
-    "dateModified": new Date(article.created_at).toISOString(),
+    "datePublished": publishedIso,
+    "dateModified": modifiedIso,
+    "inLanguage": "id-ID",
+    "isAccessibleForFree": true,
     "author": {
       "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
       "name": "Jasa Mandiri Agency",
       "url": siteUrl
     },
     "publisher": {
       "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
       "name": "Jasa Mandiri Agency",
       "logo": {
         "@type": "ImageObject",
@@ -230,6 +299,57 @@ export default async function ArtikelDetailPage({ params }: Props) {
         {/* Render Artikel dengan layout Container Putih besar */}
         <ArticleRenderer article={{ ...article, konten: initialContent }} />
       </article>
+
+      {/* --- ARTIKEL TERKAIT (INTERNAL LINKING) --- */}
+      {relatedArticles.length > 0 && (
+        <section className="max-w-4xl mx-auto px-0 md:px-8 mb-14" aria-labelledby="related-articles-heading">
+          <div className="flex items-center justify-between mb-6 gap-4">
+            <h2 id="related-articles-heading" className="text-2xl font-black text-slate-900">
+              Artikel &amp; Panduan Terkait
+            </h2>
+            <Link href="/artikel" prefetch={false} className="text-sm font-bold text-emerald-800 hover:underline shrink-0">
+              Lihat Semua &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {relatedArticles.map((rel) => (
+              <Link
+                key={rel.id}
+                href={`/artikel/${rel.slug}`}
+                prefetch={false}
+                className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={rel.gambar_url || '/Image/placeholder.png'}
+                    alt={rel.judul}
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-4 flex flex-col flex-1">
+                  <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider mb-1.5">
+                    {rel.published_at
+                      ? new Date(rel.published_at).toLocaleDateString('id-ID', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })
+                      : 'Panduan Resmi'}
+                  </span>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug group-hover:text-emerald-800 transition-colors line-clamp-2">
+                    {rel.judul}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* --- KOMPONEN CALL TO ACTION (BOTTOM OF FUNNEL SEO) --- */}
       <div className="max-w-4xl mx-auto px-0 md:px-8">

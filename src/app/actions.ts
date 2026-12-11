@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
 import { createPublicClient } from '@/utils/supabase/public';
+import { notifyIndexNow } from './lib/indexnow';
 import { type FormState } from './lib/definitions';
 import slugify from 'slugify';
 
@@ -263,9 +264,13 @@ export async function updateArtikel(prevState: FormState, formData: FormData): P
   }
 
   revalidatePath('/admin/dashboard/artikel');
+  revalidatePath('/');
   revalidatePath('/artikel');
   revalidatePath(`/artikel/${slug}`);
   revalidatePath('/sitemap.xml');
+  if (isPublish) {
+    await notifyIndexNow(['/', '/artikel', `/artikel/${slug}`, '/sitemap.xml']);
+  }
   redirect('/admin/dashboard/artikel?message=Artikel berhasil diperbarui!');
 }
 
@@ -300,6 +305,7 @@ export async function deleteArtikel(id: number, gambar_url: string | null) {
   }
 
   revalidatePath('/admin/dashboard/artikel');
+  revalidatePath('/');
   revalidatePath('/artikel');
   revalidatePath('/sitemap.xml');
   redirect('/admin/dashboard/artikel?message=Artikel berhasil dihapus!');
@@ -385,9 +391,11 @@ export async function addArtikel(prevState: FormState, formData: FormData): Prom
 
   // 6. Jika berhasil
   revalidatePath('/admin/dashboard/artikel');
+  revalidatePath('/');
   revalidatePath('/artikel');
   revalidatePath(`/artikel/${slug}`);
   revalidatePath('/sitemap.xml');
+  await notifyIndexNow(['/', '/artikel', `/artikel/${slug}`, '/sitemap.xml']);
   redirect('/admin/dashboard/artikel?message=Artikel berhasil ditambahkan!');
 }
 
