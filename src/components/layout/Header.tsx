@@ -2,31 +2,52 @@
 "use client";
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import type { User } from '@supabase/supabase-js';
-import { createClient } from '@/utils/supabase/client';
-import SignOutButton from './SignOutButton';
+
+const SignOutButton = dynamic(() => import('./SignOutButton'), { ssr: false });
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    const hasSupabaseCookie = /(?:^|;\s*)sb-[^-]+-auth-token/.test(document.cookie);
+    const isAdminRoute = window.location.pathname.startsWith('/admin');
+    if (!hasSupabaseCookie && !isAdminRoute) {
+      return;
+    }
 
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user ?? null);
-    });
+    let isMounted = true;
+    let unsubscribe: (() => void) | undefined;
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
+    (async () => {
+      const { createClient } = await import('@/utils/supabase/client');
+      if (!isMounted) return;
+      const supabase = createClient();
+
+      const { data } = await supabase.auth.getUser();
+      if (!isMounted) return;
+      setIsLoggedIn(Boolean(data.user));
+
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (isMounted) {
+          setIsLoggedIn(Boolean(session?.user));
+        }
+      });
+
+      unsubscribe = () => subscription.unsubscribe();
+      if (!isMounted) {
+        unsubscribe();
+      }
+    })();
 
     return () => {
-      subscription.unsubscribe();
+      isMounted = false;
+      unsubscribe?.();
     };
   }, []);
 
@@ -47,6 +68,7 @@ export default function Header() {
                 alt="Logo Jasa Mandiri"
                 width={56}
                 height={56}
+                decoding="async"
                 className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform hover:scale-105"
               />
 
@@ -108,7 +130,7 @@ export default function Header() {
 
           {/* BAGIAN 3: AUTH / LOGIN (Kanan) */}
           <div className="hidden lg:flex flex-row items-center gap-4 shrink-0">
-            {user ? (
+            {isLoggedIn ? (
               <>
                 <Link href="/admin/dashboard" prefetch={false} className="text-[15px] font-semibold text-emerald-600 hover:text-emerald-700 transition-colors whitespace-nowrap">
                   Dasbor
@@ -174,7 +196,7 @@ export default function Header() {
           ))}
 
           <div className="mt-8 border-t border-slate-100 pt-8 flex flex-col gap-4">
-            {user ? (
+            {isLoggedIn ? (
               <>
                 <Link
                   href="/admin/dashboard"

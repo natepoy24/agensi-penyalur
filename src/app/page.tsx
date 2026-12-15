@@ -9,6 +9,7 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import { createPublicClient } from '@/utils/supabase/public';
 import { type PekerjaProps } from '@/components/crudpekerja/PekerjaCard';
 import { buildPageMetadata } from '@/app/lib/seo';
+import { isOptimizableImageUrl } from '@/utils/image';
 
 export const revalidate = 3600;
 
@@ -307,7 +308,10 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {latestArticles.map((art) => (
+            {latestArticles.map((art) => {
+              const articleImgSrc = art.gambar_url || '/Image/placeholder.png';
+
+              return (
               <Link
                 key={art.id}
                 href={`/artikel/${art.slug}`}
@@ -315,14 +319,14 @@ export default async function HomePage() {
                 className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="w-full aspect-[4/3] bg-slate-100 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={art.gambar_url || '/Image/placeholder.png'}
+                  <Image
+                    src={articleImgSrc}
                     alt={art.judul}
                     width={640}
                     height={480}
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     loading="lazy"
-                    decoding="async"
+                    unoptimized={!isOptimizableImageUrl(articleImgSrc)}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -344,7 +348,8 @@ export default async function HomePage() {
                   </span>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
@@ -369,7 +374,7 @@ export default async function HomePage() {
       {/* Call to Action */}
       <section className="mt-20 bg-emerald-900 rounded-2xl shadow-2xl p-8 md:p-12 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 opacity-10">
-          <Image src="/Image/Logo-jm.webp" width={300} height={300} alt="bg latar" loading="lazy" />
+          <Image src="/Image/Logo-jm.webp" width={300} height={300} alt="bg latar" loading="lazy" unoptimized />
         </div>
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-center md:text-left">

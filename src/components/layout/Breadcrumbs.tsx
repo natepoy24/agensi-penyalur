@@ -1,6 +1,4 @@
 // src/components/Breadcrumbs.tsx
-"use client";
-
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
 

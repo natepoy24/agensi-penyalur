@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import AdminLoadingModal from "./AdminLoadingModal";
+import dynamic from "next/dynamic";
+
+const AdminLoadingModal = dynamic(() => import("./AdminLoadingModal"), { ssr: false });
 
 type LoadingType = "admin" | "public" | null;
 
@@ -21,8 +23,12 @@ export default function NavigationLoader() {
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const isLoadingRef = useRef(false);
 
   const stopLoading = useCallback(() => {
+    if (!isLoadingRef.current) return;
+    isLoadingRef.current = false;
+
     if (progressIntervalRef.current) {
       clearInterval(progressIntervalRef.current);
       progressIntervalRef.current = null;
@@ -49,6 +55,7 @@ export default function NavigationLoader() {
     if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
 
+    isLoadingRef.current = true;
     setLoadingType(type);
     if (options) setModalOptions(options);
 
@@ -73,7 +80,10 @@ export default function NavigationLoader() {
 
   // Pantau perubahan URL / searchParams untuk menandai bahwa halaman baru telah selesai dimuat
   useEffect(() => {
-    stopLoading();
+    const timer = setTimeout(() => {
+      stopLoading();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [pathname, searchParams, stopLoading]);
 
   // Event listener link click & popstate

@@ -64,7 +64,9 @@ export async function addPekerja(prevState: FormState, formData: FormData): Prom
   }
 
   const filePath = `public/${Date.now()}_${fotoFile.name}`;
-  const { error: uploadError } = await supabase.storage.from('avatars').upload(filePath, fotoFile);
+  const { error: uploadError } = await supabase.storage
+    .from('avatars')
+    .upload(filePath, fotoFile, { cacheControl: '31536000', upsert: false });
   if (uploadError) { return { error: `Gagal mengunggah foto: ${uploadError.message}` }; }
 
   const { data: publicUrlData } = supabase.storage.from('avatars').getPublicUrl(filePath);
@@ -110,7 +112,9 @@ export async function updatePekerja(prevState: FormState, formData: FormData): P
 
   if (fotoFile && fotoFile.size > 0 && fotoFile.name && fotoFile.name !== 'undefined') {
     const filePath = `public/${Date.now()}_${fotoFile.name}`;
-    const { error: uploadError } = await supabase.storage.from('avatars').upload(filePath, fotoFile);
+    const { error: uploadError } = await supabase.storage
+      .from('avatars')
+      .upload(filePath, fotoFile, { cacheControl: '31536000', upsert: false });
     if (uploadError) { return { error: `Gagal mengunggah foto baru: ${uploadError.message}` }; }
     fotoUrl = supabase.storage.from('avatars').getPublicUrl(filePath).data.publicUrl;
   }
@@ -232,7 +236,7 @@ export async function updateArtikel(prevState: FormState, formData: FormData): P
     const filePath = `public/artikel/${Date.now()}_${imageFile.name}`;
     const { error: uploadError } = await supabase.storage
       .from('avatars')
-      .upload(filePath, imageFile);
+      .upload(filePath, imageFile, { cacheControl: '31536000', upsert: false });
 
     if (uploadError) {
       return { error: `Gagal mengunggah gambar baru: ${uploadError.message}` };
@@ -349,7 +353,7 @@ export async function addArtikel(prevState: FormState, formData: FormData): Prom
   const filePath = `public/artikel/${Date.now()}_${imageFile.name}`;
   const { error: uploadError } = await supabase.storage
     .from('avatars') // Anda bisa membuat bucket baru 'artikel-images' jika mau
-    .upload(filePath, imageFile);
+    .upload(filePath, imageFile, { cacheControl: '31536000', upsert: false });
 
   if (uploadError) {
     console.error('Article Image Upload Error:', uploadError);

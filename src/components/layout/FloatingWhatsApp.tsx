@@ -19,12 +19,11 @@ export default function FloatingWhatsApp({
   // Efek delay agar bubble muncul setelah halaman dimuat; sembunyikan otomatis di /kontak agar tidak menutupi form
   useEffect(() => {
     if (pathname === '/kontak') {
-      setIsVisible(false);
       return;
     }
     const timer = setTimeout(() => {
       setIsVisible(true);
-    }, 1500);
+    }, 4000);
     return () => clearTimeout(timer);
   }, [pathname]);
 
@@ -40,7 +39,7 @@ export default function FloatingWhatsApp({
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 print:hidden">
       {/* CTA Bubble */}
-      {isVisible && (
+      {isVisible && pathname !== '/kontak' && (
         // hidden md:block -> Sembunyikan bubble di mobile, tampilkan di desktop
         <div className="hidden md:block relative bg-white p-4 rounded-xl shadow-xl border border-slate-100 max-w-[250px] animate-fade-in-up">
           <button

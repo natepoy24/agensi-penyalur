@@ -4,8 +4,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Briefcase, MapPin, Wallet } from "lucide-react";
-import slugify from "slugify";
 import { useRouter } from "next/navigation";
+import { isOptimizableImageUrl } from "@/utils/image";
+
+const toKategoriSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[*+~.()'"!:@]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 export type PekerjaProps = {
   id: number;
@@ -57,11 +65,7 @@ export default function PekerjaCard({ pekerja, priority = false }: { pekerja: Pe
   }
 
   // Generate slug kategori dengan aman
-  const kategoriSlug = slugify(pekerja.kategori, {
-    lower: true,
-    strict: true,
-    remove: /[*+~.()'"!:@]/g,
-  });
+  const kategoriSlug = toKategoriSlug(pekerja.kategori);
 
   const getStatusClass = () => {
     switch (pekerja.status) {
@@ -97,6 +101,7 @@ export default function PekerjaCard({ pekerja, priority = false }: { pekerja: Pe
           loading={priority ? "eager" : "lazy"}
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
+          unoptimized={!isOptimizableImageUrl(pekerja.fotoUrl)}
           style={{ objectFit: "cover" }}
           className={`transition-transform duration-700 group-hover:scale-105 ${pekerja.status === "Akan Tersedia" ? "grayscale opacity-80" : ""}`}
         />

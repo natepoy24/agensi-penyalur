@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/utils/image';
 
 type ImageLightboxProps = {
   src: string;
@@ -38,6 +39,7 @@ export default function ImageLightbox({ src, alt }: ImageLightboxProps) {
           style={{ objectFit: 'cover' }}
           priority
           fetchPriority="high"
+          unoptimized={!isOptimizableImageUrl(src)}
         />
       </div>
 
@@ -53,6 +55,7 @@ export default function ImageLightbox({ src, alt }: ImageLightboxProps) {
               alt={alt}
               width={1200}
               height={800}
+              unoptimized={!isOptimizableImageUrl(src)}
               className="w-auto h-auto max-w-full max-h-[90vh] rounded-lg object-contain"
             />
             <button 

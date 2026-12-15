@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: '5mb', // Menjaga agar upload foto artikel tidak error
     },
+    inlineCss: true,
+    optimizePackageImports: ['lucide-react'],
   },
   turbopack: {
     resolveAlias: {
@@ -20,7 +22,10 @@ const nextConfig: NextConfig = {
     return config;
   },
   images: {
-    unoptimized: true, // SOLUSI VERCEL 100%: Mematikan optimasi gambar
+    minimumCacheTTL: 31536000,
+    formats: ['image/webp'],
+    imageSizes: [64, 128, 384],
+    deviceSizes: [640, 1080],
     remotePatterns: [
       {
         protocol: 'https',
@@ -54,6 +59,15 @@ const nextConfig: NextConfig = {
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
+      },
+      {
+        source: '/Image/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
           },
         ],
       },

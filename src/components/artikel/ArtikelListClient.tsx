@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Eye, FileText } from "lucide-react";
+import { isOptimizableImageUrl } from "@/utils/image";
 
 export interface ArtikelCardItem {
   id: string | number;
@@ -52,6 +54,7 @@ export default function ArtikelListClient({ articles }: { articles: ArtikelCardI
             ? article.tags.split(",").map((t) => t.trim()).filter(Boolean)
             : [];
           const isFirst = currentPage === 1 && idx === 0;
+          const imgSrc = article.gambar_url || "/Image/placeholder.png";
 
           return (
             <Link
@@ -62,14 +65,16 @@ export default function ArtikelListClient({ articles }: { articles: ArtikelCardI
             >
               {/* Image Thumbnail */}
               <div className="w-full aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                <img
-                  src={article.gambar_url || "/Image/placeholder.png"}
+                <Image
+                  src={imgSrc}
                   alt={article.judul}
                   width={640}
                   height={480}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  priority={isFirst}
                   loading={isFirst ? "eager" : "lazy"}
                   fetchPriority={isFirst ? "high" : undefined}
-                  decoding="async"
+                  unoptimized={!isOptimizableImageUrl(imgSrc)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
 

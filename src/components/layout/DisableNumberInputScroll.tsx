@@ -9,37 +9,37 @@ import { useEffect } from "react";
  */
 export default function DisableNumberInputScroll() {
   useEffect(() => {
-    // 1. Tangani saat input type="number" sedang fokus dan terkena scroll wheel
-    const handleWheelCapture = (e: WheelEvent) => {
-      const activeEl = document.activeElement;
-      const target = e.target as HTMLElement | null;
+    let cleanupActiveInput: (() => void) | undefined;
 
-      const isNumberInput =
-        (activeEl instanceof HTMLInputElement && activeEl.type === "number") ||
-        (target instanceof HTMLInputElement && target.type === "number");
-
-      if (isNumberInput) {
-        // Hentikan perubahan nilai oleh browser
-        e.preventDefault();
-
-        // Lepaskan fokus dari input agar scroll berikutnya langsung menggerakkan halaman
-        if (activeEl instanceof HTMLInputElement && activeEl.type === "number") {
-          activeEl.blur();
-        }
-        if (target instanceof HTMLInputElement && target.type === "number") {
-          target.blur();
-        }
+    const handleFocusIn = (e: FocusEvent) => {
+      const target = e.target;
+      if (!(target instanceof HTMLInputElement) || target.type !== "number") {
+        return;
       }
+
+      cleanupActiveInput?.();
+
+      const handleWheel = (wheelEvent: WheelEvent) => {
+        wheelEvent.preventDefault();
+        target.blur();
+      };
+
+      const handleBlur = () => {
+        target.removeEventListener("wheel", handleWheel);
+        target.removeEventListener("blur", handleBlur);
+        cleanupActiveInput = undefined;
+      };
+
+      target.addEventListener("wheel", handleWheel, { passive: false });
+      target.addEventListener("blur", handleBlur);
+      cleanupActiveInput = handleBlur;
     };
 
-    // Pasang listener di window dan document dengan capture: true dan passive: false
-    // agar event tertangkap sebelum aksi default browser (merubah angka) dieksekusi
-    window.addEventListener("wheel", handleWheelCapture, { passive: false, capture: true });
-    document.addEventListener("wheel", handleWheelCapture, { passive: false, capture: true });
+    document.addEventListener("focusin", handleFocusIn);
 
     return () => {
-      window.removeEventListener("wheel", handleWheelCapture, { capture: true });
-      document.removeEventListener("wheel", handleWheelCapture, { capture: true });
+      document.removeEventListener("focusin", handleFocusIn);
+      cleanupActiveInput?.();
     };
   }, []);
 

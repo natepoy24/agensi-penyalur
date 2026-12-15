@@ -1,34 +1,34 @@
-// src/components/FeaturedWorkers.tsx
+// src/components/crudpekerja/FeaturedWorkers.tsx
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import slugify from 'slugify';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/autoplay';
-import { createClient } from '@/utils/supabase/client';
 import { type PekerjaProps } from './PekerjaCard';
-import { ArrowRightCircle, Briefcase, MapPin, Wallet } from 'lucide-react';
+import { isOptimizableImageUrl } from '@/utils/image';
+import { ArrowRightCircle, Briefcase, ChevronLeft, ChevronRight, MapPin, Wallet } from 'lucide-react';
 
 const formatRupiah = (number: number | null | undefined) => {
   if (!number) return 'N/A';
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
 };
 
+const toKategoriSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[*+~.()'"!:@]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
 const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
-  const kategoriSlug = slugify(worker.kategori, { lower: true, strict: true, remove: /[*+~.()'"!:@]/g });
+  const kategoriSlug = toKategoriSlug(worker.kategori);
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full w-full flex flex-col">
       <div className="p-6 flex-grow">
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center space-x-4">
-            {/* ✅ Ganti <img> dengan Next.js <Image /> */}
             <Image
               src={worker.fotoUrl}
               alt={worker.nama}
@@ -36,6 +36,7 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
               height={64}
               sizes="64px"
               loading="lazy"
+              unoptimized={!isOptimizableImageUrl(worker.fotoUrl)}
               className="w-16 h-16 rounded-full object-cover border-2 border-gray-100"
             />
             <div>
@@ -58,7 +59,7 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
         </div>
       </div>
 
-      {/*  Link ke halaman detail */}
+      {/* Link ke halaman detail */}
       <Link
         href={`/pekerja/${kategoriSlug}/${worker.slug}`}
         prefetch={false}
@@ -70,7 +71,6 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
   );
 };
 
-// ✅ Komponen utama daftar pekerja unggulan
 export default function FeaturedWorkers({
   initialWorkers = [],
 }: {
@@ -78,8 +78,37 @@ export default function FeaturedWorkers({
 }) {
   const [workers, setWorkers] = useState<PekerjaProps[]>(initialWorkers);
   const [filter, setFilter] = useState('Semua');
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isInitialMountRef = useRef(true);
+  const isSectionVisibleRef = useRef(false);
+  const isPausedRef = useRef(false);
+  const activeIndexRef = useRef(0);
+  const visibleSlidesRef = useRef<Set<number>>(new Set());
+
+  const totalSlides = workers.length + 1;
 
   useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      if (filter === 'Semua' && initialWorkers.length > 0) {
+        return;
+      }
+    }
+
+    setActiveIndex(0);
+    activeIndexRef.current = 0;
+    visibleSlidesRef.current.clear();
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
+
     if (filter === 'Semua' && initialWorkers.length > 0) {
       setWorkers(initialWorkers);
       return;
@@ -87,12 +116,13 @@ export default function FeaturedWorkers({
 
     let cancelled = false;
     const fetchWorkers = async () => {
+      const { createClient } = await import('@/utils/supabase/client');
       const supabase = createClient();
       let query = supabase
         .from('pekerja')
         .select('*')
         .eq('status', 'Tersedia')
-        .limit(6); // Ambil maksimal 6 pekerja
+        .limit(6);
 
       if (filter !== 'Semua') {
         query = query.eq('kategori', filter);
@@ -108,6 +138,86 @@ export default function FeaturedWorkers({
     };
   }, [filter, initialWorkers]);
 
+  const scrollToSlide = useCallback((index: number) => {
+    const track = trackRef.current;
+    if (!track || totalSlides <= 0) return;
+
+    const clampedIndex = ((index % totalSlides) + totalSlides) % totalSlides;
+    const targetEl = track.children[clampedIndex] as HTMLElement | undefined;
+    if (!targetEl) return;
+
+    track.scrollTo({ left: targetEl.offsetLeft, behavior: 'smooth' });
+  }, [totalSlides]);
+
+  // Track whether the carousel section is visible so autoplay never runs off-screen
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isSectionVisibleRef.current = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(sectionEl);
+    return () => observer.disconnect();
+  }, []);
+
+  // Track active slide asynchronously without reading layout metrics on mount
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || typeof IntersectionObserver === 'undefined') return;
+
+    visibleSlidesRef.current.clear();
+    const slideElements = Array.from(track.children);
+    if (slideElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const idxAttr = (entry.target as HTMLElement).dataset.slideIndex;
+          if (idxAttr === undefined) continue;
+          const idx = Number(idxAttr);
+          if (entry.isIntersecting) {
+            visibleSlidesRef.current.add(idx);
+          } else {
+            visibleSlidesRef.current.delete(idx);
+          }
+        }
+        if (visibleSlidesRef.current.size > 0) {
+          const firstVisible = Math.min(...visibleSlidesRef.current);
+          setActiveIndex(firstVisible);
+        }
+      },
+      { root: track, threshold: 0.6 }
+    );
+
+    for (const child of slideElements) {
+      observer.observe(child);
+    }
+
+    return () => observer.disconnect();
+  }, [workers]);
+
+  // Autoplay every 4s only while section is visible and not paused by interaction
+  useEffect(() => {
+    if (totalSlides <= 1) return;
+
+    const intervalId = setInterval(() => {
+      if (!isSectionVisibleRef.current || isPausedRef.current) return;
+      const track = trackRef.current;
+      if (!track) return;
+
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      const nextIndex = atEnd ? 0 : activeIndexRef.current + 1;
+      scrollToSlide(nextIndex);
+    }, 4000);
+
+    return () => clearInterval(intervalId);
+  }, [totalSlides, scrollToSlide]);
+
   const filters = ['Semua', 'Baby Sitter', 'Perawat Lansia', 'Asisten Rumah Tangga'];
 
   const viewAllUrl =
@@ -116,19 +226,20 @@ export default function FeaturedWorkers({
       : `/pekerja?kategori=${encodeURIComponent(filter)}`;
 
   return (
-    <section className="mt-20">
+    <section ref={sectionRef} className="mt-20">
       <div className="text-center">
         <h3 className="text-3xl font-bold text-gray-800">Kandidat Unggulan Kami</h3>
         <p className="mt-2 text-lg text-slate-700">Pilih kategori untuk melihat kandidat terbaik.</p>
       </div>
 
-      {/* ✅ Tombol Filter */}
+      {/* Tombol Filter */}
       <div className="flex justify-center flex-wrap gap-2 md:gap-4 my-8">
         {filters.map((f) => (
           <button
             key={f}
+            type="button"
             onClick={() => setFilter(f)}
-            className={`filter-btn py-2 px-4 rounded-full font-semibold shadow-sm hover:bg-gray-100 transition ${filter === f ? 'active bg-blue-600 text-white' : 'bg-white text-gray-700'
+            className={`filter-btn py-2 px-4 rounded-full font-semibold shadow-sm hover:bg-gray-100 transition ${filter === f ? 'active bg-blue-600 text-white hover:bg-blue-700' : 'bg-white text-gray-700'
               }`}
           >
             {f === 'Asisten Rumah Tangga' ? 'ART' : f}
@@ -136,27 +247,47 @@ export default function FeaturedWorkers({
         ))}
       </div>
 
-      {/* ✅ Swiper Slider */}
-      <div className="relative px-2 sm:px-6">
-        <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
-          spaceBetween={20}
-          slidesPerView={1}
-          navigation
-          pagination={{ clickable: true }}
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
-          breakpoints={{ 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }}
-          className="pb-12"
+      {/* CSS Scroll-Snap Carousel */}
+      <div
+        className="relative px-2 sm:px-6"
+        onMouseEnter={() => {
+          isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isPausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          isPausedRef.current = true;
+        }}
+        onFocusCapture={() => {
+          isPausedRef.current = true;
+        }}
+        onBlurCapture={() => {
+          isPausedRef.current = false;
+        }}
+      >
+        <div
+          ref={trackRef}
+          role="region"
+          aria-label="Daftar kandidat unggulan"
+          className="relative flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {workers.map((worker) => (
-            <SwiperSlide key={worker.id} className="p-2 h-auto flex">
+          {workers.map((worker, idx) => (
+            <div
+              key={worker.id}
+              data-slide-index={idx}
+              className="w-full md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] shrink-0 snap-start p-2 flex"
+            >
               <WorkerCard worker={worker} />
-            </SwiperSlide>
+            </div>
           ))}
-          {/* ✅ Slide terakhir: tombol "Lihat Semua" */}
-          <SwiperSlide className="p-2 h-auto flex">
-            <Link href={viewAllUrl} prefetch={false} className="w-full">
-              <div className="cursor-pointer bg-white rounded-xl shadow-lg w-full flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-gray-300 hover:border-blue-500 hover:bg-blue-50 h-full">
+          {/* Slide terakhir: tombol "Lihat Semua" */}
+          <div
+            data-slide-index={workers.length}
+            className="w-full md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] shrink-0 snap-start p-2 flex"
+          >
+            <Link href={viewAllUrl} prefetch={false} className="w-full flex">
+              <div className="cursor-pointer bg-white rounded-xl shadow-lg w-full flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-gray-300 hover:border-blue-500 hover:bg-blue-50 h-full min-h-[260px]">
                 <ArrowRightCircle className="h-12 w-12 text-blue-500" />
                 <h3 className="mt-4 text-xl font-semibold">
                   {filter === 'Semua'
@@ -165,8 +296,48 @@ export default function FeaturedWorkers({
                 </h3>
               </div>
             </Link>
-          </SwiperSlide>
-        </Swiper>
+          </div>
+        </div>
+
+        {/* Prev / Next Navigation Buttons */}
+        {totalSlides > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => scrollToSlide(activeIndex - 1)}
+              aria-label="Kandidat sebelumnya"
+              className="hidden sm:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/95 text-slate-700 shadow-md border border-slate-200 hover:bg-blue-600 hover:text-white transition-colors"
+            >
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSlide(activeIndex + 1)}
+              aria-label="Kandidat berikutnya"
+              className="hidden sm:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/95 text-slate-700 shadow-md border border-slate-200 hover:bg-blue-600 hover:text-white transition-colors"
+            >
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
+
+        {/* Pagination Dots */}
+        {totalSlides > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-2">
+            {Array.from({ length: totalSlides }, (_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => scrollToSlide(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                aria-current={activeIndex === idx ? 'true' : undefined}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  activeIndex === idx ? 'w-6 bg-blue-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
