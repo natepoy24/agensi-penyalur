@@ -121,7 +121,7 @@ export default function Header() {
                 key={link.path}
                 href={link.path}
                 prefetch={false}
-                className="relative py-2 text-slate-600 hover:text-emerald-600 transition-colors whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-emerald-600 after:transition-all after:duration-300"
+                className="relative py-2 text-slate-600 hover:text-emerald-600 transition-colors whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:scale-x-0 hover:after:scale-x-100 after:origin-left after:bg-emerald-600 after:transition-transform after:duration-300"
               >
                 {link.name}
               </Link>

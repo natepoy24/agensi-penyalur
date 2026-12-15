@@ -64,3 +64,8 @@ body {
   -moz-appearance: textfield !important;
   appearance: textfield !important;
 }
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}

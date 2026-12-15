@@ -28,7 +28,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white pt-20 pb-8 overflow-hidden print:hidden">
+    <footer className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white pt-20 pb-8 overflow-hidden print:hidden cv-auto">
       {/* Decorative gradient orb */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none"></div>
 
@@ -78,7 +78,7 @@ export default function Footer() {
                 prefetch={link.path === '/pekerja' ? false : undefined}
                 className="group flex items-center gap-2 hover:text-emerald-400 transition-colors"
               >
-                <span className="w-0 h-0.5 bg-emerald-500 transition-all duration-300 group-hover:w-3"></span>
+                <span className="w-3 h-0.5 bg-emerald-500 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
                 <span className="transform transition-transform duration-300 group-hover:translate-x-1">{link.name}</span>
               </Link>
             ))}

@@ -16,7 +16,7 @@ import dynamic from 'next/dynamic';
 const FloatingWhatsApp = dynamic(() => import('@/components/layout/FloatingWhatsApp'));
 
 // Optimasi Font: Swap agar teks muncul duluan sebelum font load
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const inter = Inter({ subsets: ['latin'], display: 'swap', preload: true, adjustFontFallback: true });
 
 // URL PRODUKSI (Hardcode ini untuk membunuh domain hantu)
 const SITE_URL = 'https://penyalurkerja.com';

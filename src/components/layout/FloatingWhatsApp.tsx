@@ -23,7 +23,7 @@ export default function FloatingWhatsApp({
     }
     const timer = setTimeout(() => {
       setIsVisible(true);
-    }, 4000);
+    }, 8000);
     return () => clearTimeout(timer);
   }, [pathname]);
 

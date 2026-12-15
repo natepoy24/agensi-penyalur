@@ -119,7 +119,7 @@ export default async function HomePage() {
               alt="Seorang baby sitter profesional dari Jasa Mandiri sedang mendampingi anak-anak"
               width={1035}
               height={578}
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 1px"
               className="rounded-xl shadow-2xl object-cover h-full w-full max-h-[500px]"
               priority
               fetchPriority="high"
@@ -145,7 +145,7 @@ export default async function HomePage() {
       </section>
 
       {/* Keunggulan */}
-      <section className="mt-32">
+      <section className="mt-32 cv-auto">
         <div className="text-center">
           <h2 className="text-4xl font-display font-bold text-on-surface">Mengapa Memilih PT Jasa Mandiri?</h2>
           <p className="mt-4 text-xl text-on-surface-variant max-w-2xl mx-auto">Dedikasi kami adalah memberikan yang terbaik untuk ketenangan keluarga Anda.</p>
@@ -167,7 +167,7 @@ export default async function HomePage() {
       <FeaturedWorkers initialWorkers={initialWorkers} />
 
       {/* --- KEAMANAN & LEGALITAS (E-E-A-T SEO) --- */}
-      <section className="mt-20 max-w-5xl mx-auto bg-emerald-50 rounded-2xl p-8 md:p-12 border border-emerald-100">
+      <section className="mt-20 max-w-5xl mx-auto bg-emerald-50 rounded-2xl p-8 md:p-12 border border-emerald-100 cv-auto">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div>
             <h2 className="text-3xl font-bold text-emerald-900 mb-6">Legalitas Resmi & Screening Pekerja yang Ketat</h2>
@@ -203,7 +203,7 @@ export default async function HomePage() {
       </section>
 
       {/* --- TESTIMONI (BAGIAN BARU DITAMBAHKAN) --- */}
-      <section className="mt-24 bg-gradient-to-b from-slate-50 to-white p-8 md:p-12 rounded-3xl border border-slate-200">
+      <section className="mt-24 bg-gradient-to-b from-slate-50 to-white p-8 md:p-12 rounded-3xl border border-slate-200 cv-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl font-bold text-slate-900">Kata Mereka Tentang Kami</h2>
           <div className="flex items-center justify-center gap-3 mt-4 bg-white inline-flex px-6 py-2 rounded-full shadow-sm border">
@@ -284,7 +284,7 @@ export default async function HomePage() {
 
       {/* Panduan & Artikel Terbaru (Internal Linking SEO) */}
       {latestArticles && latestArticles.length > 0 && (
-        <section className="mt-20" aria-labelledby="home-artikel-heading">
+        <section className="mt-20 cv-auto" aria-labelledby="home-artikel-heading">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
@@ -355,7 +355,7 @@ export default async function HomePage() {
       )}
 
       {/* FAQ */}
-      <section id="faq" className="mt-20">
+      <section id="faq" className="mt-20 cv-auto">
         <h2 className="sr-only">Pertanyaan Umum tentang Penyalur Pekerja Rumah Tangga</h2>
         <FaqAccordion faqData={faqData} />
         <p className="text-center mt-6 text-slate-600">
@@ -372,7 +372,7 @@ export default async function HomePage() {
       </section>
 
       {/* Call to Action */}
-      <section className="mt-20 bg-emerald-900 rounded-2xl shadow-2xl p-8 md:p-12 text-white relative overflow-hidden">
+      <section className="mt-20 bg-emerald-900 rounded-2xl shadow-2xl p-8 md:p-12 text-white relative overflow-hidden cv-auto">
         <div className="absolute top-0 right-0 opacity-10">
           <Image src="/Image/Logo-jm.webp" width={300} height={300} alt="bg latar" loading="lazy" unoptimized />
         </div>

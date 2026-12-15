@@ -34,7 +34,6 @@ const WorkerCard = ({ worker }: { worker: PekerjaProps }) => {
               alt={worker.nama}
               width={64}
               height={64}
-              sizes="64px"
               loading="lazy"
               unoptimized={!isOptimizableImageUrl(worker.fotoUrl)}
               className="w-16 h-16 rounded-full object-cover border-2 border-gray-100"
@@ -79,6 +78,7 @@ export default function FeaturedWorkers({
   const [workers, setWorkers] = useState<PekerjaProps[]>(initialWorkers);
   const [filter, setFilter] = useState('Semua');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isNearViewport, setIsNearViewport] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -149,16 +149,20 @@ export default function FeaturedWorkers({
     track.scrollTo({ left: targetEl.offsetLeft, behavior: 'smooth' });
   }, [totalSlides]);
 
-  // Track whether the carousel section is visible so autoplay never runs off-screen
+  // Track whether the carousel section is near/in viewport so observers & autoplay stay idle above the fold
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        isSectionVisibleRef.current = Boolean(entries[0]?.isIntersecting);
+        const isVisible = Boolean(entries[0]?.isIntersecting);
+        isSectionVisibleRef.current = isVisible;
+        if (isVisible) {
+          setIsNearViewport(true);
+        }
       },
-      { threshold: 0.1 }
+      { rootMargin: '200px 0px', threshold: 0.01 }
     );
 
     observer.observe(sectionEl);
@@ -167,6 +171,7 @@ export default function FeaturedWorkers({
 
   // Track active slide asynchronously without reading layout metrics on mount
   useEffect(() => {
+    if (!isNearViewport) return;
     const track = trackRef.current;
     if (!track || typeof IntersectionObserver === 'undefined') return;
 
@@ -199,11 +204,11 @@ export default function FeaturedWorkers({
     }
 
     return () => observer.disconnect();
-  }, [workers]);
+  }, [isNearViewport, workers]);
 
   // Autoplay every 4s only while section is visible and not paused by interaction
   useEffect(() => {
-    if (totalSlides <= 1) return;
+    if (!isNearViewport || totalSlides <= 1) return;
 
     const intervalId = setInterval(() => {
       if (!isSectionVisibleRef.current || isPausedRef.current) return;
@@ -216,7 +221,7 @@ export default function FeaturedWorkers({
     }, 4000);
 
     return () => clearInterval(intervalId);
-  }, [totalSlides, scrollToSlide]);
+  }, [isNearViewport, totalSlides, scrollToSlide]);
 
   const filters = ['Semua', 'Baby Sitter', 'Perawat Lansia', 'Asisten Rumah Tangga'];
 
@@ -226,7 +231,7 @@ export default function FeaturedWorkers({
       : `/pekerja?kategori=${encodeURIComponent(filter)}`;
 
   return (
-    <section ref={sectionRef} className="mt-20">
+    <section ref={sectionRef} className="mt-20 cv-auto">
       <div className="text-center">
         <h3 className="text-3xl font-bold text-gray-800">Kandidat Unggulan Kami</h3>
         <p className="mt-2 text-lg text-slate-700">Pilih kategori untuk melihat kandidat terbaik.</p>
@@ -331,8 +336,8 @@ export default function FeaturedWorkers({
                 onClick={() => scrollToSlide(idx)}
                 aria-label={`Slide ${idx + 1}`}
                 aria-current={activeIndex === idx ? 'true' : undefined}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  activeIndex === idx ? 'w-6 bg-blue-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                className={`w-2.5 h-2.5 rounded-full bg-blue-600 transition-[transform,opacity] duration-300 ${
+                  activeIndex === idx ? 'scale-125 opacity-100' : 'scale-100 opacity-30 hover:opacity-60'
                 }`}
               />
             ))}
